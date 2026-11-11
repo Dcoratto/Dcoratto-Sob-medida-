@@ -1,10 +1,10 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {Link, useSearchParams} from 'react-router-dom';
-import {AlertTriangle, CalendarDays, CheckCircle2, Clock3, ExternalLink, GripVertical, LockKeyhole, Search, X} from 'lucide-react';
+import {AlertTriangle, CalendarDays, CheckCircle2, Clock3, ExternalLink, GripVertical, Layers3, LockKeyhole, Search, X} from 'lucide-react';
 import {useAuth} from '../contexts/AuthContext';
 import {cn} from '../lib/utils';
 import {loadOperationalBoard, loadOperationalDetail, loadOperationalEvents, mutateOperational, type BoardFilter, type OperationalBoard, type OperationalCard, type OperationalDetail} from '../lib/operational';
-import {blockTypes, businessDaysBetween, calculateStructuredDeadlines, canRegisterInstallation, canRegisterPieceInstallation, canScheduleInstallation, canScheduleMeasurement, dateKey, deadlineStatus, dependencyTypes, filterOperationalBoard, isNormalStageMove, priorities, safeDriveUrl, stageLabel, stages, stageTargets, type Stage} from '../lib/operationalDomain';
+import {blockTypes, businessDaysBetween, calculateStructuredDeadlines, canRegisterInstallation, canRegisterPieceInstallation, canScheduleInstallation, canScheduleMeasurement, dateKey, deadlineStatus, dependencyTypes, filterOperationalBoard, isNormalStageMove, priorities, safeDriveUrl, stageLabel, stages, stageTargets, updateOperationalPieceSummary, type Stage} from '../lib/operationalDomain';
 
 const inputClass = 'w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-primary/20';
 const buttonClass = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-50';
@@ -96,9 +96,11 @@ export function OperationalPage() {
 
   const applyDetail = (data: OperationalDetail) => {
     setOlderEvents([]); setMoreEvents(true);
+    const previousDetail = detailCache.current.get(data.card.contract_id);
     detailCache.current.set(data.card.contract_id, data); setDetail(data);
     setBoard(current => {
       if (!current) return current;
+      const piece_summary = updateOperationalPieceSummary(current.piece_summary, previousDetail, data);
       const previous = current.cards.find(card => card.contract_id === data.card.contract_id) || detail?.card;
       const indicators = {...current.indicators};
       if (previous) {
@@ -115,10 +117,10 @@ export function OperationalPage() {
       const cached = completeBoard.current;
       if (cached?.userId === user?.id) {
         const exists = cached.data.cards.some(card => card.contract_id === data.card.contract_id);
-        cached.data = {...cached.data, indicators, cards: exists ? cached.data.cards.map(card => card.contract_id === data.card.contract_id ? data.card : card) : [...cached.data.cards, data.card]};
+        cached.data = {...cached.data, indicators, piece_summary, cards: exists ? cached.data.cards.map(card => card.contract_id === data.card.contract_id ? data.card : card) : [...cached.data.cards, data.card]};
         return filterOperationalBoard(cached.data, filter);
       }
-      return {...current, indicators, cards: current.cards.map(card => card.contract_id === data.card.contract_id ? data.card : card)};
+      return {...current, indicators, piece_summary, cards: current.cards.map(card => card.contract_id === data.card.contract_id ? data.card : card)};
     });
   };
   const submit = async (card: OperationalCard, kind: string, data: Record<string, unknown>) => {
@@ -177,6 +179,14 @@ export function OperationalPage() {
         {key === 'blocked' ? <LockKeyhole className="h-5 w-5 text-amber-600" /> : key === 'late' ? <AlertTriangle className="h-5 w-5 text-rose-600" /> : <Clock3 className="h-5 w-5 text-brand-primary" />}
         <div><span className="block text-xs text-slate-500">{label}</span><span className="font-display text-2xl text-slate-900">{board?.indicators[key] ?? '—'}</span></div>
       </button>)}
+    </section>
+    <section aria-label="Resumo de peças por processo" className="space-y-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+      <div><h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900"><Layers3 className="h-4 w-4 text-indigo-600" />Peças por processo</h2><p className="mt-1 text-xs text-slate-500">Contratos em andamento · etapas reais das peças · totais gerais, independentemente dos filtros.</p></div>
+      <dl className="flex gap-3 overflow-x-auto pb-2">
+        <div className="min-w-36 shrink-0 rounded-xl bg-indigo-50 px-4 py-3"><dt className="text-xs text-indigo-700">Peças a fazer</dt><dd className="mt-1 font-display text-2xl text-indigo-950">{board?.piece_summary?.pending ?? '—'}</dd></div>
+        {stages.map(([stage, label]) => <div key={stage} className="min-w-32 shrink-0 rounded-xl bg-slate-50 px-4 py-3"><dt className="text-xs text-slate-500">{label}</dt><dd className="mt-1 font-display text-2xl text-slate-900">{board?.piece_summary ? board.piece_summary.stages[stage] || 0 : '—'}</dd></div>)}
+        <div className="min-w-32 shrink-0 rounded-xl bg-emerald-50 px-4 py-3"><dt className="text-xs text-emerald-700">Já instaladas</dt><dd className="mt-1 font-display text-2xl text-emerald-950">{board?.piece_summary?.installed ?? '—'}</dd></div>
+      </dl>
     </section>
     <section className="grid gap-3 rounded-2xl border border-slate-100 bg-white p-4 sm:grid-cols-2 xl:grid-cols-5">
       <label className="text-xs text-slate-500">Buscar<div className="relative mt-1"><Search className="absolute left-3 top-3 h-4 w-4" /><input value={draftSearch} maxLength={150} onChange={event => setDraftSearch(event.target.value)} placeholder="Cliente ou contrato" className={cn(inputClass, 'pl-9')} /></div></label>

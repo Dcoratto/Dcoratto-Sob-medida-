@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {addBusinessDays, businessDaysBetween, calculateStructuredDeadlines, canFinalize, canRegisterInstallation, canRegisterPieceInstallation, canScheduleInstallation, canScheduleMeasurement, deadlineStatus, filterOperationalBoard, isBusinessDay, isNormalStageMove, safeDriveUrl, stages, stageTargets} from './operationalDomain';
-import type {OperationalBoard, OperationalCard} from './operational';
+import {addBusinessDays, businessDaysBetween, calculateStructuredDeadlines, canFinalize, canRegisterInstallation, canRegisterPieceInstallation, canScheduleInstallation, canScheduleMeasurement, deadlineStatus, filterOperationalBoard, isBusinessDay, isNormalStageMove, safeDriveUrl, stages, stageTargets, summarizeOperationalPieces, updateOperationalPieceSummary} from './operationalDomain';
+import type {OperationalBoard, OperationalCard, OperationalDetail} from './operational';
 import {isMasonryContractItem} from './masonryContractItems';
 
 test('business days skip weekends and existing national/municipal holidays', () => {
@@ -10,6 +10,32 @@ test('business days skip weekends and existing national/municipal holidays', () 
   assert.equal(addBusinessDays('2026-09-04', 1, 'Itaquaquecetuba'), '2026-09-09');
   assert.equal(addBusinessDays('2026-04-02', 1), '2026-04-06');
   assert.equal(isBusinessDay(new Date('2026-09-20T12:00:00')), false);
+});
+
+test('piece summary uses individual stages and applies installation, correction and completion deltas', () => {
+  const before = {card: {stage: 'installation'}, pieces: [
+    {id: 'a', stage: 'cutting', installed: false},
+    {id: 'b', stage: 'assembly', installed: false},
+    {id: 'c', stage: 'installation', installed: true},
+  ]} as OperationalDetail;
+  assert.deepEqual(summarizeOperationalPieces(before), {pending: 2, installed: 1, stages: {cutting: 1, assembly: 1}});
+  const global = {pending: 12, installed: 4, stages: {sold: 10, cutting: 1, assembly: 1}};
+  const after = {...before, pieces: before.pieces.map(piece => piece.id === 'a' ? {...piece, stage: 'installation' as const, installed: true} : piece)};
+  const updated = updateOperationalPieceSummary(global, before, after)!;
+  assert.equal(updated.pending, 11);
+  assert.equal(updated.installed, 5);
+  assert.equal(updated.stages.cutting, 0);
+  assert.equal(updated.stages.sold, 10);
+  const corrected = updateOperationalPieceSummary(updated, after, before)!;
+  assert.equal(corrected.pending, 12);
+  assert.equal(corrected.installed, 4);
+  const completed = {...before, card: {...before.card, stage: 'completed' as const}};
+  const removed = updateOperationalPieceSummary(global, before, completed)!;
+  assert.equal(removed.pending, 10);
+  assert.equal(removed.installed, 3);
+  assert.equal(removed.stages.assembly, 0);
+  assert.equal(updateOperationalPieceSummary(undefined, before, after), undefined);
+  assert.equal(updateOperationalPieceSummary(global, undefined, after), global);
 });
 test('remaining/overdue business days and configurable thresholds', () => {
   assert.equal(businessDaysBetween('2026-09-18', '2026-09-23'), 3);

@@ -29,7 +29,8 @@ export type OperationalDetail = {
   visits: {id: string; calendar_event_id: string; completed_at: string; piece_count: number; corrected_count: number}[];
   aftercare: {id: string; description: string; note: string; opened_at: string; resolved_at: string | null; resolution: string | null; piece_ids: string[]}[];
 };
-export type OperationalBoard = {cards: OperationalCard[]; total: number; settings: OperationalSettings; indicators: Record<string, number>};
+export type OperationalPieceSummary = {pending: number; installed: number; stages: Partial<Record<Stage, number>>};
+export type OperationalBoard = {cards: OperationalCard[]; total: number; settings: OperationalSettings; indicators: Record<string, number>; piece_summary?: OperationalPieceSummary};
 export type BoardFilter = {search?: string; stage?: string; priority?: string; situation?: string; completed?: boolean; offset?: number};
 async function rpc<T>(name: string, args: Record<string, unknown> = {}): Promise<T> {
   const {data, error} = await supabase.rpc(name, args);

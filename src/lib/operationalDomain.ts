@@ -1,5 +1,5 @@
 import {getHolidayInfo} from './holidays';
-import type {BoardFilter, OperationalBoard} from './operational';
+import type {BoardFilter, OperationalBoard, OperationalDetail, OperationalPieceSummary} from './operational';
 
 export const stages = [
   ['sold', 'Vendido'], ['measurement', 'Medição'], ['executive', 'Projeto Executivo'],
@@ -10,6 +10,27 @@ export const stages = [
 ] as const;
 export type Stage = typeof stages[number][0];
 export const stageLabel = (key: string) => stages.find(([id]) => id === key)?.[1] || key;
+export function summarizeOperationalPieces(detail: OperationalDetail): OperationalPieceSummary {
+  const summary: OperationalPieceSummary = {pending: 0, installed: 0, stages: {}};
+  if (detail.card.stage === 'completed') return summary;
+  for (const piece of detail.pieces) {
+    if (piece.installed) summary.installed++;
+    else {
+      summary.pending++;
+      summary.stages[piece.stage] = (summary.stages[piece.stage] || 0) + 1;
+    }
+  }
+  return summary;
+}
+export function updateOperationalPieceSummary(summary: OperationalPieceSummary | undefined, previous: OperationalDetail | undefined, next: OperationalDetail): OperationalPieceSummary | undefined {
+  if (!summary || !previous) return summary;
+  const before = summarizeOperationalPieces(previous), after = summarizeOperationalPieces(next);
+  return {
+    pending: summary.pending - before.pending + after.pending,
+    installed: summary.installed - before.installed + after.installed,
+    stages: Object.fromEntries(stages.map(([stage]) => [stage, (summary.stages[stage] || 0) - (before.stages[stage] || 0) + (after.stages[stage] || 0)])),
+  };
+}
 const flowStages = stages.filter(([id]) => id !== 'aftercare').map(([id]) => id);
 export const stageTargets = (current: Stage): Stage[] => {
   if (current === 'aftercare') return ['aftercare'];

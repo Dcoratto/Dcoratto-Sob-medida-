@@ -92,13 +92,11 @@ export type QuotePresentationSnapshot = {
     id: string;
     name?: string;
     quantity?: number;
-    unitArea?: number;
     unitValue?: number;
     environment?: string;
     materialId?: string;
     materialName?: string;
     material?: string;
-    area?: number;
     value?: number;
     baseValue?: number;
     allocatedAdjustmentValue?: number;
@@ -112,7 +110,6 @@ export type QuotePresentationSnapshot = {
     label?: string;
     description?: string;
     totalPrice?: number;
-    totalArea?: number;
     piecesSubtotal?: number;
     globalAdjustmentValue?: number;
   };

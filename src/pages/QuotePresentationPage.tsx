@@ -33,7 +33,7 @@ import {
   resolveQuotePaymentSimulationBase,
   validateQuoteSimulationEntryAmount,
 } from '../lib/quotePaymentSimulation';
-import {cn, formatCurrency, formatCurrencyInputFromCents, formatMeasure} from '../lib/utils';
+import {cn, formatCurrency, formatCurrencyInputFromCents} from '../lib/utils';
 
 const BUSINESS_TIME_ZONE = 'America/Sao_Paulo';
 
@@ -226,39 +226,6 @@ const SectionEyebrow = ({children}: {children: React.ReactNode}) => (
 const SectionTitle = ({children}: {children: React.ReactNode}) => (
   <h2 className="mt-4 font-display text-4xl leading-tight text-[#f7f1ea] sm:text-5xl">{children}</h2>
 );
-
-const normalizePresentationAreaValue = (value: unknown) => {
-  if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
-
-  const raw = String(value ?? '').trim();
-  if (!raw) return 0;
-
-  const sanitized = raw.replace(/m²/ig, '').trim();
-  const legacyFormattedMatch = sanitized.match(/^(\d+)\.(\d{3}),000$/);
-  if (legacyFormattedMatch) {
-    const legacyDecimalValue = Number(`${legacyFormattedMatch[1]}.${legacyFormattedMatch[2]}`);
-    if (Number.isFinite(legacyDecimalValue)) return legacyDecimalValue;
-  }
-
-  if (sanitized.includes(',')) {
-    const normalized = sanitized.replace(/\./g, '').replace(',', '.');
-    const parsed = Number(normalized);
-    return Number.isFinite(parsed) ? parsed : 0;
-  }
-
-  if (/^\d+\.\d+$/.test(sanitized)) {
-    const parsed = Number(sanitized);
-    return Number.isFinite(parsed) ? parsed : 0;
-  }
-
-  if (/^\d{1,3}(?:\.\d{3})+$/.test(sanitized)) {
-    const parsed = Number(sanitized.replace(/\./g, ''));
-    return Number.isFinite(parsed) ? parsed : 0;
-  }
-
-  const parsed = Number(sanitized);
-  return Number.isFinite(parsed) ? parsed : 0;
-};
 
 const detectPaymentGroup = (methodName: string) => {
   const normalized = methodName
@@ -463,7 +430,6 @@ export const QuotePresentationPage: React.FC = () => {
       name: normalizeLegacyPresentationText(piece.name) || 'Peça',
       environment: normalizeLegacyPresentationText(piece.environment),
       materialName: normalizeLegacyPresentationText(piece.materialName || piece.material),
-      area: piece.area == null ? null : normalizePresentationAreaValue(piece.area),
       value: piece.presentationFinalValue != null
         ? Number(piece.presentationFinalValue || 0)
         : piece.value == null
@@ -960,7 +926,6 @@ export const QuotePresentationPage: React.FC = () => {
                         <div className="text-[11px] uppercase tracking-[0.24em] text-[#c9a46b]">Peça</div>
                         <div className="mt-2 text-2xl leading-tight text-[#f7f1ea]">{piece.name}</div>
                         <div className="mt-2 text-sm text-[#d7c7b5]">Quantidade: {piece.quantity} un.</div>
-                        {piece.area != null && <div className="mt-2 text-sm text-[#d7c7b5]">Área: {formatMeasure(piece.unitArea ?? piece.area / piece.quantity)} m²{piece.quantity > 1 && ` × ${piece.quantity} = ${formatMeasure(piece.area)} m²`}</div>}
                         <div className="mt-5 grid gap-3 sm:grid-cols-2">
                           {piece.environment ? (
                             <div>

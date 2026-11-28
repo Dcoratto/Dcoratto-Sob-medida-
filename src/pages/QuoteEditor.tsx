@@ -714,39 +714,14 @@ export const QuoteEditor: React.FC = () => {
       await markQuotePresentationShared(version.id, currentUserName);
       const link = buildPublicProposalUrl(version.publicToken);
       const clientName = selectedClient?.name?.replace(/[*_~`]/g, '').replace(/\s+/g, ' ').trim() || 'cliente';
-      const message = `Olá, *${clientName}*! Tudo bem? 😊
+      const message = `Olá, *${clientName}*! Tudo bem?
 
-
-
-✨ Seu projeto está cada vez mais próximo de se tornar realidade!
-
-
+Seu projeto está cada vez mais próximo de se tornar realidade!
 
 A *D’Coratto Sob Medida* preparou uma proposta exclusiva, com todos os detalhes para a execução do seu projeto.
 
-
-
-Na sua proposta digital, você poderá conferir:
-
-
-
-🪨 Materiais e acabamentos
-📐 Detalhes do projeto
-💰 Valores e condições de pagamento
-
-
-
-🔗 *Acesse sua proposta personalizada:*
-${link}
-
-
-
-🤝 Será um prazer fazer parte desse projeto. Nossa equipe está à disposição para dúvidas e ajustes!
-
-
-
-*D’Coratto Sob Medida*
-*Transformando projetos em realidade.*`;
+*Acesse sua proposta personalizada:*
+${link}`;
       window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
       await refreshDigitalPresentation();
     } catch (err: any) {

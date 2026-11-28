@@ -713,13 +713,41 @@ export const QuoteEditor: React.FC = () => {
     try {
       await markQuotePresentationShared(version.id, currentUserName);
       const link = buildPublicProposalUrl(version.publicToken);
-      const lines = [
-        `Olá, ${selectedClient?.name || 'cliente'}!`,
-        '',
-        `Segue a proposta digital ${version.versionLabel} da D'Coratto para o seu projeto.`,
-        link,
-      ];
-      window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+      const clientName = selectedClient?.name?.replace(/[*_~`]/g, '').replace(/\s+/g, ' ').trim() || 'cliente';
+      const message = `Olá, *${clientName}*! Tudo bem? 😊
+
+
+
+✨ Seu projeto está cada vez mais próximo de se tornar realidade!
+
+
+
+A *D’Coratto Sob Medida* preparou uma proposta exclusiva, com todos os detalhes para a execução do seu projeto.
+
+
+
+Na sua proposta digital, você poderá conferir:
+
+
+
+🪨 Materiais e acabamentos
+📐 Detalhes do projeto
+💰 Valores e condições de pagamento
+
+
+
+🔗 *Acesse sua proposta personalizada:*
+${link}
+
+
+
+🤝 Será um prazer fazer parte desse projeto. Nossa equipe está à disposição para dúvidas e ajustes!
+
+
+
+*D’Coratto Sob Medida*
+*Transformando projetos em realidade.*`;
+      window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
       await refreshDigitalPresentation();
     } catch (err: any) {
       setDigitalError(err?.message || 'Não foi possível abrir o compartilhamento por WhatsApp.');

@@ -1,6 +1,7 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {getPieceQuantity} from '../lib/quotePieceQuantity';
 import {ProposalMaterialAlternatives} from '../components/ProposalMaterialAlternatives';
+import {ProposalNotes} from '../components/ProposalNotes';
 import {simulateMaterialAlternatives, type MaterialSelections} from '../lib/quoteMaterialAlternatives';
 import {useParams} from 'react-router-dom';
 import {format} from 'date-fns';
@@ -571,17 +572,24 @@ export const QuotePresentationPage: React.FC = () => {
 
   const importantInfoItems = useMemo(() => {
     if (!snapshot) return [];
+    const validity = snapshot.validUntil
+      ? proposalExpired
+        ? `Proposta expirada em ${formatDateLong(snapshot.validUntil)}. Entre em contato com a D'Coratto para atualizar as condicoes comerciais.`
+        : `Proposta válida até ${formatDateLong(snapshot.validUntil)}.`
+      : '';
     return [
-      snapshot.validUntil
-        ? proposalExpired
-          ? `Proposta expirada em ${formatDateLong(snapshot.validUntil)}. Entre em contato com a D'Coratto para atualizar as condicoes comerciais.`
-          : `Proposta válida até ${formatDateLong(snapshot.validUntil)}.`
-        : null,
-      snapshot.notes?.commercialNotes || null,
-      snapshot.notes?.defaultNotes || null,
-      snapshot.payment?.notes || null,
-    ].filter(Boolean) as string[];
+      {key: 'validity', title: 'Validade', text: validity},
+      {key: 'commercial', title: 'Observações da proposta', text: snapshot.notes?.commercialNotes || ''},
+      {key: 'general', title: 'Observações gerais', text: snapshot.notes?.defaultNotes || ''},
+      {key: 'payment', title: 'Observações de pagamento', text: snapshot.payment?.notes || ''},
+    ].filter((item) => item.text.trim());
   }, [proposalExpired, snapshot]);
+
+  const noteEnvironments = useMemo(() => projectPieces.flatMap((piece) => [
+    piece.environment,
+    piece.name,
+    piece.name.split(' — ')[0],
+  ]), [projectPieces]);
 
   const handleAccept = async () => {
     if (!acceptedName.trim()) {
@@ -1069,13 +1077,14 @@ export const QuotePresentationPage: React.FC = () => {
                 <SectionEyebrow>Informações importantes</SectionEyebrow>
                 <SectionTitle>Condições e observações desta versão.</SectionTitle>
               </RevealBlock>
-              <div className="mt-10 grid gap-4 md:grid-cols-2">
+              <div className="mt-8 space-y-4 sm:mt-10">
                 {importantInfoItems.map((item, index) => (
-                  <React.Fragment key={`${item.slice(0, 24)}-${index}`}>
+                  <React.Fragment key={item.key}>
                     <RevealBlock reducedMotion={prefersReducedMotion} delayMs={index * 60}>
-                    <div className="rounded-[28px] border border-white/8 bg-[#15120f] px-5 py-5 text-sm leading-7 text-[#dacbbc]">
-                      {item}
-                    </div>
+                      <div className="rounded-[28px] border border-white/8 bg-[#15120f] px-5 py-5 sm:px-7">
+                        <h3 className="mb-3 text-base font-semibold text-[#f7f1ea]">{item.title}</h3>
+                        <ProposalNotes note={item.text} environments={item.key === 'commercial' ? noteEnvironments : undefined} />
+                      </div>
                     </RevealBlock>
                   </React.Fragment>
                 ))}

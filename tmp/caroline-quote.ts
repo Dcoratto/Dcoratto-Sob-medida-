@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import {useQuoteCalculator} from '../src/hooks/useQuoteCalculator';
+import {buildPiecePricingBreakdowns} from '../src/lib/quotePiecePricing';
+import {resolveQuoteCutoutSource, EMPTY_QUOTE_CUTOUTS} from '../src/lib/quotePieceCutouts';
+const draft = JSON.parse(fs.readFileSync('tmp/pdfs/caroline-fernando/draft.json','utf8'));
+const settings: any = {laborRatePerLinearMeter: 200,laborMinimumByRegion:{altoTiete:200,saoPaulo:280},laborPricing:{mode:'linear',fixedAmount:0,defaultAmount:0,cityRules:[]},deliveryPricing:{mode:'location',fixedAmount:0,defaultAmount:0,cityRules:[]},quoteComplexityOptions:[{key:'normal',label:'Normal',percent:0,active:true,sortOrder:0}],cutoutPrices:{cooktop:60,sinkUnder:60,sinkOver:60,faucetHole:30,trashBinCutout:60,popUpTowerCutout:45,wetAreaAmericanRecess:120,wetAreaItalianRecess:160},sculptedSinkRates:{simple:200,ramp:200,hiddenValve:200,extraSink:200,riskPercentage:10},paymentMethods:[]};
+const price = (p: any) => p.materialId === 'quartzo-branco' ? 1500 : 0;
+const {calculatePieceArea} = useQuoteCalculator(settings, p => ({pricePerM2:price(p)}) as any);
+const cutouts = resolveQuoteCutoutSource(draft.pieces,EMPTY_QUOTE_CUTOUTS);
+const rows = buildPiecePricingBreakdowns({pieces:draft.pieces,quoteCutouts:cutouts,settings,calculatePieceArea,resolveMaterialPricePerM2:price,clientLocation:{city:'São Paulo'}});
+draft.pieces.forEach((p: any,i: number)=>{p.totalArea=calculatePieceArea(p).totalArea;p.presentationArea=Number((p.totalArea*p.quantity).toFixed(4));p.presentationValue=rows[i].pieceSubtotalValue;});
+draft.totalArea=Number(draft.pieces.reduce((s: number,p: any)=>s+p.presentationArea,0).toFixed(4));
+draft.totalPrice=Number(rows.reduce((s,r)=>s+r.pieceSubtotalValue,0).toFixed(2));
+draft.laborCharge=rows.reduce((s,r)=>s+r.laborValue,0);
+draft.cutouts=cutouts;draft.pricingSnapshot=settings;
+fs.writeFileSync('tmp/pdfs/caroline-fernando/calculated.json',JSON.stringify(draft,null,2));
+console.log(JSON.stringify({totalArea:draft.totalArea,totalPrice:draft.totalPrice,laborCharge:draft.laborCharge,cutouts,units:draft.pieces.reduce((s: number,p: any)=>s+p.quantity,0),rows:rows.map((r,i)=>({name:draft.pieces[i].name,value:r.pieceSubtotalValue}))}));

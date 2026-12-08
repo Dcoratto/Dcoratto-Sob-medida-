@@ -333,6 +333,9 @@ const executeSchemaAwareWrite = async (
     if (table === 'quotes' && missingColumn === 'material_alternatives') {
       throw new Error('A migration de materiais alternativos precisa ser aplicada antes de salvar este orçamento. Nenhuma alternativa foi descartada.');
     }
+    if (table === 'quotes' && (missingColumn === 'labor_price_mode' || missingColumn === 'manual_labor_price')) {
+      throw new Error('A atualização do banco para preço manual de mão de obra precisa ser aplicada antes de salvar este orçamento.');
+    }
     if (!missingColumn || ignoredColumns.has(missingColumn) || !(missingColumn in nextPayload)) {
       throw error;
     }

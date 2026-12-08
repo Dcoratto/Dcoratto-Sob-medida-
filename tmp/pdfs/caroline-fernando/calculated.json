@@ -1,0 +1,374 @@
+{
+  "clientId": "caroline-fernando-guaraciaba401-1603",
+  "pieces": [
+    {
+      "id": "cf-m01",
+      "name": "01 - Churrasqueira / varanda",
+      "length": 140,
+      "width": 60,
+      "unit": "cm",
+      "quantity": 1,
+      "kind": "bancada",
+      "area": 0.84,
+      "areaMode": "dimensions",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "materialId": "",
+      "sides": [
+        {
+          "type": "frontao",
+          "side": "Traseiro inferior",
+          "sideLabel": "Traseiro inferior",
+          "length": 140,
+          "height": 25,
+          "quantity": 1,
+          "area": 0.35
+        },
+        {
+          "type": "frontao",
+          "side": "Traseiro superior",
+          "sideLabel": "Traseiro superior",
+          "length": 85,
+          "height": 55,
+          "quantity": 1,
+          "area": 0.4675
+        },
+        {
+          "type": "frontao",
+          "side": "Lateral (rever janela)",
+          "sideLabel": "Lateral (rever janela)",
+          "length": 60,
+          "height": 80,
+          "quantity": 1,
+          "area": 0.48
+        },
+        {
+          "type": "none",
+          "side": "Rodabase",
+          "sideLabel": "Rodabase",
+          "length": 140,
+          "height": 15,
+          "quantity": 1,
+          "area": 0.21
+        }
+      ],
+      "notes": "Perla Santana escovado (sem material selecionado, conforme solicitado). Cuba de embutir de 38 cm. Recorte para churrasqueira, tomada e janelas a dimensionar. Frontão escalonado: 140 x 25 cm + 85 x 55 cm; lateral de 60 x 80 cm; rodabase de 140 x 15 cm recuado 10 cm. Altura da bancada indicada: 90 cm. Conferir recortes e áreas líquidas in loco.",
+      "manualCutouts": [
+        {
+          "type": "sinkUnder",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        }
+      ],
+      "pieceStatus": "Orçamento",
+      "presentationMaterialName": "Material pendente (Perla Santana)",
+      "totalArea": 2.3474999999999997,
+      "presentationArea": 2.3475,
+      "presentationValue": 370
+    },
+    {
+      "id": "cf-m02",
+      "name": "02 - Lavanderia / área social",
+      "length": 150,
+      "width": 90,
+      "unit": "cm",
+      "quantity": 1,
+      "kind": "bancada",
+      "area": 1.35,
+      "areaMode": "dimensions",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "materialId": "branco-parana",
+      "sides": [],
+      "notes": "Mármore Branco Paraná sem preço de material, conforme solicitado. Geometria irregular em Z; 150 x 90 cm são dimensões máximas, NÃO a área líquida definitiva. Trecho esquerdo: 75 x 70 cm; segundo trecho a conferir. Tanque de embutir 50 x 40 cm; furo de torneira no eixo do tanque (h=20 cm). Frontão h=75 cm; rodabase h=15 cm recuado 10 cm; desenvolvimento a conferir.",
+      "manualCutouts": [
+        {
+          "type": "sinkUnder",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        }
+      ],
+      "pieceStatus": "Orçamento",
+      "presentationMaterialName": "Branco Paraná",
+      "totalArea": 1.35,
+      "presentationArea": 1.35,
+      "presentationValue": 390
+    },
+    {
+      "id": "cf-m03",
+      "name": "03 - Cozinha / bancada com cooktop",
+      "length": 300,
+      "width": 65,
+      "unit": "cm",
+      "quantity": 1,
+      "kind": "bancada",
+      "area": 1.95,
+      "areaMode": "dimensions",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "materialId": "branco-parana",
+      "sides": [],
+      "notes": "Mármore Branco Paraná sem preço de material. Envelope de 300 x 65 cm; bancada com desníveis/trechos de 90, 160 e 50 cm; largura útil indicada de 50 cm + faixa de 15 cm. Geometria e área líquida a conferir antes de precificação definitiva. Cooktop 60 x 52 cm; cuba embutida 50 x 40 cm; furos para torneira, filtro, torre de tomadas e espelho de tomada. Instalação h=92 cm. Frontão e rodabase conforme prancha 04: alturas de 75/30 cm e rodabase h=15 cm recuado 10 cm; compatibilizar grapas com marcenaria.",
+      "manualCutouts": [
+        {
+          "type": "cooktop",
+          "quantity": 1
+        },
+        {
+          "type": "sinkUnder",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        },
+        {
+          "type": "popUpTowerCutout",
+          "quantity": 1
+        }
+      ],
+      "pieceStatus": "Orçamento",
+      "presentationMaterialName": "Branco Paraná",
+      "totalArea": 1.95,
+      "presentationArea": 1.95,
+      "presentationValue": 795
+    },
+    {
+      "id": "cf-m04",
+      "name": "04 - Área social / bancada de apoio",
+      "length": 205,
+      "width": 50,
+      "unit": "cm",
+      "quantity": 1,
+      "kind": "bancada",
+      "area": 1.025,
+      "areaMode": "dimensions",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "materialId": "branco-parana",
+      "sides": [],
+      "notes": "Mármore Branco Paraná sem preço de material. 205 x 50 cm são dimensões máximas, com extensão/recorte lateral, cantos arredondados e torre de tomada; área líquida a conferir. Instalação h=92 cm; rodabase h=15 cm recuado 5 cm, contornando marcenaria. Desenvolvimento frontal indicado: 175 + 25 + 25 + 15 cm, a compatibilizar com o contorno.",
+      "manualCutouts": [
+        {
+          "type": "popUpTowerCutout",
+          "quantity": 1
+        }
+      ],
+      "pieceStatus": "Orçamento",
+      "presentationMaterialName": "Branco Paraná",
+      "totalArea": 1.025,
+      "presentationArea": 1.025,
+      "presentationValue": 455
+    },
+    {
+      "id": "cf-m05",
+      "name": "05 - Banho 01 / prateleiras de nicho",
+      "length": 40,
+      "width": 8,
+      "unit": "cm",
+      "quantity": 4,
+      "kind": "bancada",
+      "area": 0.032,
+      "areaMode": "dimensions",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "materialId": "quartzo-branco",
+      "sides": [],
+      "notes": "Quartzo branco. Quatro prateleiras de 40 x 8 cm, com encaixe no nicho e suporte invisível em todas. Instalação a partir de h=78 cm. Vãos de 38 cm indicados no detalhamento. Espessura e suporte a confirmar.",
+      "manualCutouts": [],
+      "pieceStatus": "Orçamento",
+      "presentationMaterialName": "Quartzo branco",
+      "totalArea": 0.032,
+      "presentationArea": 0.128,
+      "presentationValue": 1331.2
+    },
+    {
+      "id": "cf-m06",
+      "name": "06 - Banho 01 / bancada",
+      "length": 80,
+      "width": 50,
+      "unit": "cm",
+      "quantity": 1,
+      "kind": "bancada",
+      "area": 0.4,
+      "areaMode": "dimensions",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "materialId": "",
+      "sides": [
+        {
+          "type": "saia",
+          "side": "Frontal",
+          "sideLabel": "Frontal",
+          "length": 80,
+          "height": 30,
+          "quantity": 1,
+          "area": 0.24
+        },
+        {
+          "type": "saia",
+          "side": "Lateral",
+          "sideLabel": "Lateral",
+          "length": 50,
+          "height": 30,
+          "quantity": 1,
+          "area": 0.15
+        }
+      ],
+      "notes": "Perla Santana (sem material selecionado, conforme solicitado). Bancada de 80 x 50 cm, canto arredondado R=20 cm; envelope retangular provisório, ajustar área líquida do canto após validação do desenho. Saia h=30 cm. Cuba sobreposta 50 x 30 cm; furo para torneira; instalação h=80 cm.",
+      "manualCutouts": [
+        {
+          "type": "sinkOver",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        }
+      ],
+      "pieceStatus": "Orçamento",
+      "presentationMaterialName": "Material pendente (Perla Santana)",
+      "totalArea": 0.79,
+      "presentationArea": 0.79,
+      "presentationValue": 370
+    },
+    {
+      "id": "cf-m07",
+      "name": "07 - Banho 02 / bancada",
+      "length": 90,
+      "width": 50,
+      "unit": "cm",
+      "quantity": 1,
+      "kind": "bancada",
+      "area": 0.45,
+      "areaMode": "dimensions",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "materialId": "",
+      "sides": [
+        {
+          "type": "saia",
+          "side": "Frontal",
+          "sideLabel": "Frontal",
+          "length": 90,
+          "height": 10,
+          "quantity": 1,
+          "area": 0.09
+        },
+        {
+          "type": "saia",
+          "side": "Lateral",
+          "sideLabel": "Lateral",
+          "length": 50,
+          "height": 10,
+          "quantity": 1,
+          "area": 0.05
+        }
+      ],
+      "notes": "Perla Santana (sem material selecionado, conforme solicitado). Bancada de 90 x 50 cm; saia h=10 cm. Cuba sobreposta 50 x 30 cm; furo para torneira; instalação h=80 cm.",
+      "manualCutouts": [
+        {
+          "type": "sinkOver",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        }
+      ],
+      "pieceStatus": "Orçamento",
+      "presentationMaterialName": "Material pendente (Perla Santana)",
+      "totalArea": 0.5900000000000001,
+      "presentationArea": 0.59,
+      "presentationValue": 370
+    },
+    {
+      "id": "cf-m08",
+      "name": "08 - Banho 02 / prateleiras de nicho",
+      "length": 40,
+      "width": 8,
+      "unit": "cm",
+      "quantity": 4,
+      "kind": "bancada",
+      "area": 0.032,
+      "areaMode": "dimensions",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "materialId": "quartzo-branco",
+      "sides": [],
+      "notes": "Quartzo branco. Quatro prateleiras de 40 x 8 cm, com encaixe no nicho e suporte invisível em todas. Instalação a partir de h=78 cm. Vãos de 38 cm indicados no detalhamento. Espessura e suporte a confirmar.",
+      "manualCutouts": [],
+      "pieceStatus": "Orçamento",
+      "presentationMaterialName": "Quartzo branco",
+      "totalArea": 0.032,
+      "presentationArea": 0.128,
+      "presentationValue": 1331.2
+    }
+  ],
+  "pending": "ORÇAMENTO PRELIMINAR / INCOMPLETO. Perla Santana sem material selecionado; Branco Paraná com preço de material zero, por solicitação do usuário. Total parcial inclui somente Quartzo branco e serviços calculáveis na tabela atual. Não representa preço fechado. Frete, instalação especial no 16º andar, recorte de churrasqueira, recortes de janelas/tomadas/filtro, suportes invisíveis e desenvolvimento de frontões/rodabases irregulares pendentes de conferência e eventual cobrança. Dimensões máximas provisórias nas peças 02, 03 e 04 e bancada arredondada 06: conferir área líquida antes de fechamento. Sem prazo ou pagamento negociado. Confirmar medidas in loco e modelos reais dos equipamentos/metais. Fonte: 02 - PROJETO DE MARMORARIA - CAROLINE E FERNANDO.pdf (8 páginas), arquiteta Tamyris Marques, CAU A145708-0.",
+  "totalArea": 8.3085,
+  "totalPrice": 5412.4,
+  "laborCharge": 4390,
+  "cutouts": {
+    "cooktop": 1,
+    "sinkUnder": 3,
+    "sinkOver": 2,
+    "faucetHole": 5,
+    "trashBinCutout": 0,
+    "popUpTowerCutout": 2,
+    "wetAreaAmericanRecess": 0,
+    "wetAreaItalianRecess": 0
+  },
+  "pricingSnapshot": {
+    "laborRatePerLinearMeter": 200,
+    "laborMinimumByRegion": {
+      "altoTiete": 200,
+      "saoPaulo": 280
+    },
+    "laborPricing": {
+      "mode": "linear",
+      "fixedAmount": 0,
+      "defaultAmount": 0,
+      "cityRules": []
+    },
+    "deliveryPricing": {
+      "mode": "location",
+      "fixedAmount": 0,
+      "defaultAmount": 0,
+      "cityRules": []
+    },
+    "quoteComplexityOptions": [
+      {
+        "key": "normal",
+        "label": "Normal",
+        "percent": 0,
+        "active": true,
+        "sortOrder": 0
+      }
+    ],
+    "cutoutPrices": {
+      "cooktop": 60,
+      "sinkUnder": 60,
+      "sinkOver": 60,
+      "faucetHole": 30,
+      "trashBinCutout": 60,
+      "popUpTowerCutout": 45,
+      "wetAreaAmericanRecess": 120,
+      "wetAreaItalianRecess": 160
+    },
+    "sculptedSinkRates": {
+      "simple": 200,
+      "ramp": 200,
+      "hiddenValve": 200,
+      "extraSink": 200,
+      "riskPercentage": 10
+    },
+    "paymentMethods": []
+  }
+}

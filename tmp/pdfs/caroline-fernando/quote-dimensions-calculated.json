@@ -1,0 +1,518 @@
+{
+  "quoteId": "orc-caroline-fernando-marmoraria-20261130",
+  "expectedUpdatedAt": "2026-11-30T17:44:31.437458+00:00",
+  "pieces": [
+    {
+      "id": "cf-m01",
+      "area": 0.84,
+      "kind": "bancada",
+      "name": "01 - Churrasqueira / varanda",
+      "unit": "cm",
+      "notes": "Prancha 03, detalhe 01. Tampo 140 x 60 cm. Frontão escalonado: 140 x 25 + 85 x 55 cm; lateral 60 x (25 + 55) = 60 x 80 cm. Rodabase 140 x 15 cm, recuado 10 cm. Cuba de embutir 38 cm e furo para torneira. Prever recortes de churrasqueira, janela e tomada; o PDF não cota seus tamanhos. Fonte: projeto PDF, cotas em centímetros. Critério de orçamento: dimensões brutas das peças, sem abatimento de furos, recortes e curvas; não é área líquida de fabricação. Conferir medidas no local antes da execução.",
+      "sides": [
+        {
+          "area": 0.35,
+          "side": "Traseiro inferior",
+          "type": "frontao",
+          "height": 25,
+          "length": 140,
+          "quantity": 1,
+          "sideLabel": "Traseiro inferior"
+        },
+        {
+          "area": 0.4675,
+          "side": "Traseiro superior",
+          "type": "frontao",
+          "height": 55,
+          "length": 85,
+          "quantity": 1,
+          "sideLabel": "Traseiro superior"
+        },
+        {
+          "area": 0.48,
+          "side": "Lateral (rever janela)",
+          "type": "frontao",
+          "height": 80,
+          "length": 60,
+          "quantity": 1,
+          "sideLabel": "Lateral (rever janela)"
+        },
+        {
+          "area": 0.21,
+          "side": "Rodabase",
+          "type": "none",
+          "height": 15,
+          "length": 140,
+          "quantity": 1,
+          "sideLabel": "Rodabase"
+        }
+      ],
+      "width": 60,
+      "length": 140,
+      "texture": "Escovado",
+      "areaMode": "dimensions",
+      "provider": "",
+      "quantity": 1,
+      "totalArea": 2.3475,
+      "materialId": "H4aiSp8Z29F5BMyxWRhF",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "materialLine": "Premium",
+      "materialType": "Chapa",
+      "complexityKey": "normal",
+      "manualCutouts": [
+        {
+          "type": "sinkUnder",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        }
+      ],
+      "thicknessLabel": "2cm",
+      "presentationArea": 2.3475,
+      "presentationValue": 7858.53,
+      "presentationTexture": "Escovado",
+      "presentationHighlights": [
+        "2 recorte(s)"
+      ],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Premium",
+      "presentationMaterialName": "PERLA SANTANA",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Quartzito",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/pedra-perla-santana-h4aisp8z29f5bmyxwrhf-1796058325563-d0e87d9d-983e-4607-a7c6-35b91c7f6c87.jpg",
+      "presentationMaterialDescription": ""
+    },
+    {
+      "id": "cf-m02",
+      "area": 1.35,
+      "kind": "bancada",
+      "name": "02 - Lavanderia / área social",
+      "unit": "cm",
+      "notes": "Prancha 03, detalhe 02. Contorno em Z: envelope cotado 150 x 90 cm, dois trechos de 75 cm; profundidade esquerda 70 cm e deslocamento inferior 20 cm. Mantida a área bruta do envelope 1,35 m², sem deduzir os vazios do Z. Frontão conforme projeção frontal 150 x 75 cm. Rodabase em U: frente 75 x 15 cm + duas laterais de 35 x 15 cm, recuo 10 cm. Tanque embutido 50 x 40 cm, torneira no eixo, h=20 cm. Retornos do frontão sem comprimento individual cotado permanecem sem área adicional, para não inventar medidas. Fonte: projeto PDF, cotas em centímetros. Critério de orçamento: dimensões brutas das peças, sem abatimento de furos, recortes e curvas; não é área líquida de fabricação. Conferir medidas no local antes da execução.",
+      "sides": [
+        {
+          "type": "frontao",
+          "side": "Frontão - projeção frontal",
+          "sideLabel": "Frontão - projeção frontal",
+          "length": 150,
+          "height": 75,
+          "quantity": 1,
+          "area": 1.125
+        },
+        {
+          "type": "none",
+          "side": "Rodabase frontal",
+          "sideLabel": "Rodabase frontal",
+          "length": 75,
+          "height": 15,
+          "quantity": 1,
+          "area": 0.1125
+        },
+        {
+          "type": "none",
+          "side": "Rodabase laterais",
+          "sideLabel": "Rodabase laterais",
+          "length": 35,
+          "height": 15,
+          "quantity": 2,
+          "area": 0.0525
+        }
+      ],
+      "width": 90,
+      "length": 150,
+      "areaMode": "dimensions",
+      "quantity": 1,
+      "totalArea": 2.6925,
+      "materialId": "branco-parana",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "manualCutouts": [
+        {
+          "type": "sinkUnder",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        }
+      ],
+      "presentationArea": 2.6925,
+      "presentationValue": 10756.13,
+      "presentationTexture": "Polido",
+      "presentationHighlights": [
+        "2 recorte(s)"
+      ],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Marmore",
+      "presentationMaterialName": "Branco paraná",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Marmore",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/original/branco-parana.webp",
+      "presentationMaterialDescription": ""
+    },
+    {
+      "id": "cf-m03",
+      "area": 1.365,
+      "kind": "bancada",
+      "name": "03 - Cozinha / bancada com cooktop",
+      "unit": "cm",
+      "notes": "Prancha 04, detalhe 03. Cota total 300 cm = vão esquerdo de 90 cm + bancada de 160 + 50 = 210 cm. Vão de 90 cm não contabilizado como tampo. Tampo orçado 210 x 65 cm (vista superior: 50 + 15 cm). Frontão 210 x 75 cm e fechamento lateral bruto 60 x 75 cm conforme vista lateral. Faixa superior de 30 cm sem textura de pedra na vista frontal: não adicionada como revestimento. Rodabase em U: 250 x 15 cm + duas laterais de 50 x 15 cm, recuado 10 cm. Cooktop 60 x 52 cm, cuba embutida 50 x 40 cm, torneira e torre de tomada; prever furo de filtro e espelho de tomada sem dimensões no PDF. Instalação h=92 cm. A vista lateral cota 60 cm, divergente dos 65 cm superiores; mantidos 65 cm para o tampo e anotada a diferença. Fonte: projeto PDF, cotas em centímetros. Critério de orçamento: dimensões brutas das peças, sem abatimento de furos, recortes e curvas; não é área líquida de fabricação. Conferir medidas no local antes da execução.",
+      "sides": [
+        {
+          "type": "frontao",
+          "side": "Frontão traseiro",
+          "sideLabel": "Frontão traseiro",
+          "length": 210,
+          "height": 75,
+          "quantity": 1,
+          "area": 1.575
+        },
+        {
+          "type": "frontao",
+          "side": "Fechamento lateral - projeção lateral",
+          "sideLabel": "Fechamento lateral - projeção lateral",
+          "length": 60,
+          "height": 75,
+          "quantity": 1,
+          "area": 0.45
+        },
+        {
+          "type": "none",
+          "side": "Rodabase frontal",
+          "sideLabel": "Rodabase frontal",
+          "length": 250,
+          "height": 15,
+          "quantity": 1,
+          "area": 0.375
+        },
+        {
+          "type": "none",
+          "side": "Rodabase laterais",
+          "sideLabel": "Rodabase laterais",
+          "length": 50,
+          "height": 15,
+          "quantity": 2,
+          "area": 0.075
+        }
+      ],
+      "width": 65,
+      "length": 210,
+      "areaMode": "dimensions",
+      "quantity": 1,
+      "totalArea": 3.915,
+      "materialId": "branco-parana",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "manualCutouts": [
+        {
+          "type": "cooktop",
+          "quantity": 1
+        },
+        {
+          "type": "sinkUnder",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        },
+        {
+          "type": "popUpTowerCutout",
+          "quantity": 1
+        }
+      ],
+      "presentationArea": 3.915,
+      "presentationValue": 15687.75,
+      "presentationTexture": "Polido",
+      "presentationHighlights": [
+        "4 recorte(s)"
+      ],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Marmore",
+      "presentationMaterialName": "Branco paraná",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Marmore",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/original/branco-parana.webp",
+      "presentationMaterialDescription": ""
+    },
+    {
+      "id": "cf-m04",
+      "area": 1.025,
+      "kind": "bancada",
+      "name": "04 - Área social / bancada de apoio",
+      "unit": "cm",
+      "notes": "Prancha 04, detalhe 04. Envelope do tampo 205 x 50 cm; cadeia longitudinal 25 + 135 + 10 + 35 cm; extensão de 35 cm com canto arredondado. Vista lateral cota 55 cm: divergência registrada, mantidos os 50 cm da vista superior. Rodabase h=15 cm recuado 5 cm contornando a marcenaria: desenvolvimento BRUTO por projeções 2 x (175 + 25) + 2 x (25 + 15) = 480 cm, área 0,72 m²; sem descontar curvas. Torre de tomada; instalação h=92 cm. Fonte: projeto PDF, cotas em centímetros. Critério de orçamento: dimensões brutas das peças, sem abatimento de furos, recortes e curvas; não é área líquida de fabricação. Conferir medidas no local antes da execução.",
+      "sides": [
+        {
+          "type": "none",
+          "side": "Rodabase faces longas - projeção bruta",
+          "sideLabel": "Rodabase faces longas - projeção bruta",
+          "length": 200,
+          "height": 15,
+          "quantity": 2,
+          "area": 0.3
+        },
+        {
+          "type": "none",
+          "side": "Rodabase retornos - projeção bruta",
+          "sideLabel": "Rodabase retornos - projeção bruta",
+          "length": 40,
+          "height": 15,
+          "quantity": 2,
+          "area": 0.06
+        }
+      ],
+      "width": 50,
+      "length": 205,
+      "areaMode": "dimensions",
+      "quantity": 1,
+      "totalArea": 1.745,
+      "materialId": "branco-parana",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "manualCutouts": [
+        {
+          "type": "popUpTowerCutout",
+          "quantity": 1
+        }
+      ],
+      "presentationArea": 1.745,
+      "presentationValue": 7173.25,
+      "presentationTexture": "Polido",
+      "presentationHighlights": [
+        "1 recorte(s)"
+      ],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Marmore",
+      "presentationMaterialName": "Branco paraná",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Marmore",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/original/branco-parana.webp",
+      "presentationMaterialDescription": ""
+    },
+    {
+      "id": "cf-m05",
+      "area": 0.032,
+      "kind": "bancada",
+      "name": "05 - Banho 01 / prateleiras de nicho",
+      "unit": "cm",
+      "notes": "Prancha 05, detalhe 05. Quatro prateleiras 40 x 8 cm, suportes invisíveis, encaixe no nicho; vãos indicados de 38 cm e cota vertical de 115 cm. Instalação inicial h=78 cm. Fonte: projeto PDF, cotas em centímetros. Critério de orçamento: dimensões brutas das peças, sem abatimento de furos, recortes e curvas; não é área líquida de fabricação. Conferir medidas no local antes da execução.",
+      "sides": [],
+      "width": 8,
+      "length": 40,
+      "areaMode": "dimensions",
+      "quantity": 4,
+      "totalArea": 0.032,
+      "materialId": "quartzo-branco",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "manualCutouts": [],
+      "presentationArea": 0.128,
+      "presentationValue": 1331.2,
+      "presentationTexture": "Polido",
+      "presentationHighlights": [],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Premium",
+      "presentationMaterialName": "Quartzo branco",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Quartzo",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/original/quartzo-branco.webp",
+      "presentationMaterialDescription": ""
+    },
+    {
+      "id": "cf-m06",
+      "area": 0.4,
+      "kind": "bancada",
+      "name": "06 - Banho 01 / bancada",
+      "unit": "cm",
+      "notes": "Prancha 05, detalhe 06. Bancada 80 x 50 cm, canto R=20 cm; área bruta 0,40 m² sem desconto do raio. Saia frontal 80 x 30 cm e lateral 50 x 30 cm em desenvolvimento bruto. Cuba de sobrepor 50 x 30 cm, eixo a 40 cm da lateral e 20 cm da frente; furo para torneira. Instalação h=80 cm. Fonte: projeto PDF, cotas em centímetros. Critério de orçamento: dimensões brutas das peças, sem abatimento de furos, recortes e curvas; não é área líquida de fabricação. Conferir medidas no local antes da execução.",
+      "sides": [
+        {
+          "area": 0.24,
+          "side": "Frontal",
+          "type": "saia",
+          "height": 30,
+          "length": 80,
+          "quantity": 1,
+          "sideLabel": "Frontal"
+        },
+        {
+          "area": 0.15,
+          "side": "Lateral",
+          "type": "saia",
+          "height": 30,
+          "length": 50,
+          "quantity": 1,
+          "sideLabel": "Lateral"
+        }
+      ],
+      "width": 50,
+      "length": 80,
+      "texture": "Escovado",
+      "areaMode": "dimensions",
+      "provider": "",
+      "quantity": 1,
+      "totalArea": 0.79,
+      "materialId": "H4aiSp8Z29F5BMyxWRhF",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "materialLine": "Premium",
+      "materialType": "Chapa",
+      "complexityKey": "normal",
+      "manualCutouts": [
+        {
+          "type": "sinkOver",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        }
+      ],
+      "thicknessLabel": "2cm",
+      "presentationArea": 0.79,
+      "presentationValue": 2890.1,
+      "presentationTexture": "Escovado",
+      "presentationHighlights": [
+        "2 recorte(s)"
+      ],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Premium",
+      "presentationMaterialName": "PERLA SANTANA",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Quartzito",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/pedra-perla-santana-h4aisp8z29f5bmyxwrhf-1796058325563-d0e87d9d-983e-4607-a7c6-35b91c7f6c87.jpg",
+      "presentationMaterialDescription": ""
+    },
+    {
+      "id": "cf-m07",
+      "area": 0.45,
+      "kind": "bancada",
+      "name": "07 - Banho 02 / bancada",
+      "unit": "cm",
+      "notes": "Prancha 06, detalhe 07. Bancada 90 x 50 cm; saia frontal 90 x 10 cm e lateral 50 x 10 cm. Cuba de sobrepor 50 x 30 cm, eixo a 45 cm da lateral e 20 cm da frente; furo para torneira. Instalação h=80 cm. Fonte: projeto PDF, cotas em centímetros. Critério de orçamento: dimensões brutas das peças, sem abatimento de furos, recortes e curvas; não é área líquida de fabricação. Conferir medidas no local antes da execução.",
+      "sides": [
+        {
+          "area": 0.09,
+          "side": "Frontal",
+          "type": "saia",
+          "height": 10,
+          "length": 90,
+          "quantity": 1,
+          "sideLabel": "Frontal"
+        },
+        {
+          "area": 0.05,
+          "side": "Lateral",
+          "type": "saia",
+          "height": 10,
+          "length": 50,
+          "quantity": 1,
+          "sideLabel": "Lateral"
+        }
+      ],
+      "width": 50,
+      "length": 90,
+      "texture": "Escovado",
+      "areaMode": "dimensions",
+      "provider": "",
+      "quantity": 1,
+      "totalArea": 0.59,
+      "materialId": "H4aiSp8Z29F5BMyxWRhF",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "materialLine": "Premium",
+      "materialType": "Chapa",
+      "complexityKey": "normal",
+      "manualCutouts": [
+        {
+          "type": "sinkOver",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        }
+      ],
+      "thicknessLabel": "2cm",
+      "presentationArea": 0.59,
+      "presentationValue": 2252.1,
+      "presentationTexture": "Escovado",
+      "presentationHighlights": [
+        "2 recorte(s)"
+      ],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Premium",
+      "presentationMaterialName": "PERLA SANTANA",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Quartzito",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/pedra-perla-santana-h4aisp8z29f5bmyxwrhf-1796058325563-d0e87d9d-983e-4607-a7c6-35b91c7f6c87.jpg",
+      "presentationMaterialDescription": ""
+    },
+    {
+      "id": "cf-m08",
+      "area": 0.032,
+      "kind": "bancada",
+      "name": "08 - Banho 02 / prateleiras de nicho",
+      "unit": "cm",
+      "notes": "Prancha 06, detalhe 08. Quatro prateleiras 40 x 8 cm, suportes invisíveis, encaixe no nicho; vãos indicados de 38 cm e cota vertical de 115 cm. Instalação inicial h=78 cm. Fonte: projeto PDF, cotas em centímetros. Critério de orçamento: dimensões brutas das peças, sem abatimento de furos, recortes e curvas; não é área líquida de fabricação. Conferir medidas no local antes da execução.",
+      "sides": [],
+      "width": 8,
+      "length": 40,
+      "areaMode": "dimensions",
+      "quantity": 4,
+      "totalArea": 0.032,
+      "materialId": "quartzo-branco",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "manualCutouts": [],
+      "presentationArea": 0.128,
+      "presentationValue": 1331.2,
+      "presentationTexture": "Polido",
+      "presentationHighlights": [],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Premium",
+      "presentationMaterialName": "Quartzo branco",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Quartzo",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/original/quartzo-branco.webp",
+      "presentationMaterialDescription": ""
+    }
+  ],
+  "total_area": 12.336,
+  "total_price": 55193.89,
+  "labor_charge": 4210,
+  "installment_amount": 55193.89,
+  "material_alternatives": {
+    "options": [],
+    "ruleVersion": 1,
+    "totalsInput": {
+      "rtPercent": 0,
+      "entryAmount": 0,
+      "paymentMode": "total",
+      "commissionPercent": 12,
+      "selectedAdjustment": 0,
+      "negotiationDiscountPercent": 0,
+      "subtotalBeforeAdjustment": 49280.26
+    },
+    "legacyComplexityPercent": 0,
+    "subtotalBeforeAdjustment": 49280.26
+  },
+  "commercial_notes": "Dimensões revisadas pelo projeto PDF em 30/11/2026. Áreas orçadas pelas dimensões brutas cotadas, sem deduzir curvas/recortes. Cozinha: 210 cm de tampo + vão de 90 cm = cota total 300 cm. Rodabases e frontões cotados lançados nos adicionais. Divergências entre vistas e retornos sem cotas específicas estão descritos nas peças; sem medidas inventadas. Mantidos preços, comissão, materiais e condições comerciais vigentes."
+}

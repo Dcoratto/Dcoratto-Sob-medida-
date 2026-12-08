@@ -1,0 +1,627 @@
+{
+  "id": "orc-caroline-fernando-marmoraria-20261130",
+  "phone": "",
+  "pieces": [
+    {
+      "id": "cf-m01",
+      "area": 0.84,
+      "kind": "bancada",
+      "name": "01 - Churrasqueira / varanda",
+      "unit": "cm",
+      "notes": "Perla Santana escovado cadastrado; preço de material ainda zerado no catálogo. Cuba de embutir de 38 cm. Recorte para churrasqueira, tomada e janelas a dimensionar. Frontão escalonado: 140 x 25 cm + 85 x 55 cm; lateral de 60 x 80 cm; rodabase de 140 x 15 cm recuado 10 cm. Altura da bancada indicada: 90 cm. Conferir recortes e áreas líquidas in loco.",
+      "sides": [
+        {
+          "area": 0.35,
+          "side": "Traseiro inferior",
+          "type": "frontao",
+          "height": 25,
+          "length": 140,
+          "quantity": 1,
+          "sideLabel": "Traseiro inferior"
+        },
+        {
+          "area": 0.4675,
+          "side": "Traseiro superior",
+          "type": "frontao",
+          "height": 55,
+          "length": 85,
+          "quantity": 1,
+          "sideLabel": "Traseiro superior"
+        },
+        {
+          "area": 0.48,
+          "side": "Lateral (rever janela)",
+          "type": "frontao",
+          "height": 80,
+          "length": 60,
+          "quantity": 1,
+          "sideLabel": "Lateral (rever janela)"
+        },
+        {
+          "area": 0.21,
+          "side": "Rodabase",
+          "type": "none",
+          "height": 15,
+          "length": 140,
+          "quantity": 1,
+          "sideLabel": "Rodabase"
+        }
+      ],
+      "width": 60,
+      "length": 140,
+      "texture": "Escovado",
+      "areaMode": "dimensions",
+      "provider": "",
+      "quantity": 1,
+      "totalArea": 2.3474999999999997,
+      "materialId": "H4aiSp8Z29F5BMyxWRhF",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "materialLine": "Premium",
+      "materialType": "Chapa",
+      "complexityKey": "normal",
+      "manualCutouts": [
+        {
+          "type": "sinkUnder",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        }
+      ],
+      "thicknessLabel": "2cm",
+      "presentationArea": 2.3475,
+      "presentationValue": 7858.53,
+      "presentationTexture": "Escovado",
+      "presentationHighlights": [
+        "2 recorte(s)"
+      ],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Premium",
+      "presentationMaterialName": "PERLA SANTANA",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Quartzito",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/pedra-perla-santana-h4aisp8z29f5bmyxwrhf-1796058325563-d0e87d9d-983e-4607-a7c6-35b91c7f6c87.jpg",
+      "presentationMaterialDescription": ""
+    },
+    {
+      "id": "cf-m02",
+      "area": 1.35,
+      "kind": "bancada",
+      "name": "02 - Lavanderia / área social",
+      "unit": "cm",
+      "notes": "Mármore Branco Paraná sem preço de material, conforme solicitado. Geometria irregular em Z; 150 x 90 cm são dimensões máximas, NÃO a área líquida definitiva. Trecho esquerdo: 75 x 70 cm; segundo trecho a conferir. Tanque de embutir 50 x 40 cm; furo de torneira no eixo do tanque (h=20 cm). Frontão h=75 cm; rodabase h=15 cm recuado 10 cm; desenvolvimento a conferir.",
+      "sides": [],
+      "width": 90,
+      "length": 150,
+      "areaMode": "dimensions",
+      "quantity": 1,
+      "totalArea": 1.35,
+      "materialId": "branco-parana",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "manualCutouts": [
+        {
+          "type": "sinkUnder",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        }
+      ],
+      "presentationArea": 1.35,
+      "presentationValue": 5587.5,
+      "presentationTexture": "Polido",
+      "presentationHighlights": [
+        "2 recorte(s)"
+      ],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Marmore",
+      "presentationMaterialName": "Branco paraná",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Marmore",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/original/branco-parana.webp",
+      "presentationMaterialDescription": ""
+    },
+    {
+      "id": "cf-m03",
+      "area": 1.95,
+      "kind": "bancada",
+      "name": "03 - Cozinha / bancada com cooktop",
+      "unit": "cm",
+      "notes": "Mármore Branco Paraná sem preço de material. Envelope de 300 x 65 cm; bancada com desníveis/trechos de 90, 160 e 50 cm; largura útil indicada de 50 cm + faixa de 15 cm. Geometria e área líquida a conferir antes de precificação definitiva. Cooktop 60 x 52 cm; cuba embutida 50 x 40 cm; furos para torneira, filtro, torre de tomadas e espelho de tomada. Instalação h=92 cm. Frontão e rodabase conforme prancha 04: alturas de 75/30 cm e rodabase h=15 cm recuado 10 cm; compatibilizar grapas com marcenaria.",
+      "sides": [],
+      "width": 65,
+      "length": 300,
+      "areaMode": "dimensions",
+      "quantity": 1,
+      "totalArea": 1.95,
+      "materialId": "branco-parana",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "manualCutouts": [
+        {
+          "type": "cooktop",
+          "quantity": 1
+        },
+        {
+          "type": "sinkUnder",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        },
+        {
+          "type": "popUpTowerCutout",
+          "quantity": 1
+        }
+      ],
+      "presentationArea": 1.95,
+      "presentationValue": 8302.5,
+      "presentationTexture": "Polido",
+      "presentationHighlights": [
+        "4 recorte(s)"
+      ],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Marmore",
+      "presentationMaterialName": "Branco paraná",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Marmore",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/original/branco-parana.webp",
+      "presentationMaterialDescription": ""
+    },
+    {
+      "id": "cf-m04",
+      "area": 1.025,
+      "kind": "bancada",
+      "name": "04 - Área social / bancada de apoio",
+      "unit": "cm",
+      "notes": "Mármore Branco Paraná sem preço de material. 205 x 50 cm são dimensões máximas, com extensão/recorte lateral, cantos arredondados e torre de tomada; área líquida a conferir. Instalação h=92 cm; rodabase h=15 cm recuado 5 cm, contornando marcenaria. Desenvolvimento frontal indicado: 175 + 25 + 25 + 15 cm, a compatibilizar com o contorno.",
+      "sides": [],
+      "width": 50,
+      "length": 205,
+      "areaMode": "dimensions",
+      "quantity": 1,
+      "totalArea": 1.025,
+      "materialId": "branco-parana",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "manualCutouts": [
+        {
+          "type": "popUpTowerCutout",
+          "quantity": 1
+        }
+      ],
+      "presentationArea": 1.025,
+      "presentationValue": 4401.25,
+      "presentationTexture": "Polido",
+      "presentationHighlights": [
+        "1 recorte(s)"
+      ],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Marmore",
+      "presentationMaterialName": "Branco paraná",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Marmore",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/original/branco-parana.webp",
+      "presentationMaterialDescription": ""
+    },
+    {
+      "id": "cf-m05",
+      "area": 0.032,
+      "kind": "bancada",
+      "name": "05 - Banho 01 / prateleiras de nicho",
+      "unit": "cm",
+      "notes": "Quartzo branco. Quatro prateleiras de 40 x 8 cm, com encaixe no nicho e suporte invisível em todas. Instalação a partir de h=78 cm. Vãos de 38 cm indicados no detalhamento. Espessura e suporte a confirmar.",
+      "sides": [],
+      "width": 8,
+      "length": 40,
+      "areaMode": "dimensions",
+      "quantity": 4,
+      "totalArea": 0.032,
+      "materialId": "quartzo-branco",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "manualCutouts": [],
+      "presentationArea": 0.128,
+      "presentationValue": 1331.2,
+      "presentationTexture": "Polido",
+      "presentationHighlights": [],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Premium",
+      "presentationMaterialName": "Quartzo branco",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Quartzo",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/original/quartzo-branco.webp",
+      "presentationMaterialDescription": ""
+    },
+    {
+      "id": "cf-m06",
+      "area": 0.4,
+      "kind": "bancada",
+      "name": "06 - Banho 01 / bancada",
+      "unit": "cm",
+      "notes": "Perla Santana escovado cadastrado; preço de material ainda zerado no catálogo. Bancada de 80 x 50 cm, canto arredondado R=20 cm; envelope retangular provisório, ajustar área líquida do canto após validação do desenho. Saia h=30 cm. Cuba sobreposta 50 x 30 cm; furo para torneira; instalação h=80 cm.",
+      "sides": [
+        {
+          "area": 0.24,
+          "side": "Frontal",
+          "type": "saia",
+          "height": 30,
+          "length": 80,
+          "quantity": 1,
+          "sideLabel": "Frontal"
+        },
+        {
+          "area": 0.15,
+          "side": "Lateral",
+          "type": "saia",
+          "height": 30,
+          "length": 50,
+          "quantity": 1,
+          "sideLabel": "Lateral"
+        }
+      ],
+      "width": 50,
+      "length": 80,
+      "texture": "Escovado",
+      "areaMode": "dimensions",
+      "provider": "",
+      "quantity": 1,
+      "totalArea": 0.79,
+      "materialId": "H4aiSp8Z29F5BMyxWRhF",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "materialLine": "Premium",
+      "materialType": "Chapa",
+      "complexityKey": "normal",
+      "manualCutouts": [
+        {
+          "type": "sinkOver",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        }
+      ],
+      "thicknessLabel": "2cm",
+      "presentationArea": 0.79,
+      "presentationValue": 2890.1,
+      "presentationTexture": "Escovado",
+      "presentationHighlights": [
+        "2 recorte(s)"
+      ],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Premium",
+      "presentationMaterialName": "PERLA SANTANA",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Quartzito",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/pedra-perla-santana-h4aisp8z29f5bmyxwrhf-1796058325563-d0e87d9d-983e-4607-a7c6-35b91c7f6c87.jpg",
+      "presentationMaterialDescription": ""
+    },
+    {
+      "id": "cf-m07",
+      "area": 0.45,
+      "kind": "bancada",
+      "name": "07 - Banho 02 / bancada",
+      "unit": "cm",
+      "notes": "Perla Santana escovado cadastrado; preço de material ainda zerado no catálogo. Bancada de 90 x 50 cm; saia h=10 cm. Cuba sobreposta 50 x 30 cm; furo para torneira; instalação h=80 cm.",
+      "sides": [
+        {
+          "area": 0.09,
+          "side": "Frontal",
+          "type": "saia",
+          "height": 10,
+          "length": 90,
+          "quantity": 1,
+          "sideLabel": "Frontal"
+        },
+        {
+          "area": 0.05,
+          "side": "Lateral",
+          "type": "saia",
+          "height": 10,
+          "length": 50,
+          "quantity": 1,
+          "sideLabel": "Lateral"
+        }
+      ],
+      "width": 50,
+      "length": 90,
+      "texture": "Escovado",
+      "areaMode": "dimensions",
+      "provider": "",
+      "quantity": 1,
+      "totalArea": 0.5900000000000001,
+      "materialId": "H4aiSp8Z29F5BMyxWRhF",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "materialLine": "Premium",
+      "materialType": "Chapa",
+      "complexityKey": "normal",
+      "manualCutouts": [
+        {
+          "type": "sinkOver",
+          "quantity": 1
+        },
+        {
+          "type": "faucetHole",
+          "quantity": 1
+        }
+      ],
+      "thicknessLabel": "2cm",
+      "presentationArea": 0.59,
+      "presentationValue": 2252.1,
+      "presentationTexture": "Escovado",
+      "presentationHighlights": [
+        "2 recorte(s)"
+      ],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Premium",
+      "presentationMaterialName": "PERLA SANTANA",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Quartzito",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/pedra-perla-santana-h4aisp8z29f5bmyxwrhf-1796058325563-d0e87d9d-983e-4607-a7c6-35b91c7f6c87.jpg",
+      "presentationMaterialDescription": ""
+    },
+    {
+      "id": "cf-m08",
+      "area": 0.032,
+      "kind": "bancada",
+      "name": "08 - Banho 02 / prateleiras de nicho",
+      "unit": "cm",
+      "notes": "Quartzo branco. Quatro prateleiras de 40 x 8 cm, com encaixe no nicho e suporte invisível em todas. Instalação a partir de h=78 cm. Vãos de 38 cm indicados no detalhamento. Espessura e suporte a confirmar.",
+      "sides": [],
+      "width": 8,
+      "length": 40,
+      "areaMode": "dimensions",
+      "quantity": 4,
+      "totalArea": 0.032,
+      "materialId": "quartzo-branco",
+      "pieceStatus": "Orçamento",
+      "pricingMode": "automatic",
+      "complexityKey": "normal",
+      "manualCutouts": [],
+      "presentationArea": 0.128,
+      "presentationValue": 1331.2,
+      "presentationTexture": "Polido",
+      "presentationHighlights": [],
+      "presentationEnvironment": "",
+      "presentationMaterialLine": "Premium",
+      "presentationMaterialName": "Quartzo branco",
+      "presentationMaterialType": "Chapa",
+      "presentationThicknessLabel": "2cm",
+      "presentationMaterialCategory": "Quartzo",
+      "presentationMaterialImageUrl": "https://rgenylmqqfjqwnpyjlsx.supabase.co/storage/v1/object/public/materials-images/materials/original/quartzo-branco.webp",
+      "presentationMaterialDescription": ""
+    }
+  ],
+  "status": "Orçamento",
+  "address": "Rua Guaraciaba, 401 · Vila Carrão · São Paulo - SP · Apto 1603 · 16º andar",
+  "cutouts": {
+    "cooktop": 1,
+    "sinkOver": 2,
+    "sinkUnder": 3,
+    "faucetHole": 5,
+    "trashBinCutout": 0,
+    "popUpTowerCutout": 2,
+    "wetAreaItalianRecess": 0,
+    "wetAreaAmericanRecess": 0
+  },
+  "client_id": "caroline-fernando-guaraciaba401-1603",
+  "created_at": "2026-11-30T16:55:13.544+00:00",
+  "created_by": "f0f5833a-4397-46a1-b251-4aa3dd63e011",
+  "empresa_id": "dcoratto-main",
+  "rt_percent": 0,
+  "total_area": 8309,
+  "updated_at": "2026-11-30T17:44:31.437458+00:00",
+  "client_name": "Caroline e Fernando",
+  "environment": "",
+  "material_id": "H4aiSp8Z29F5BMyxWRhF",
+  "responsible": "",
+  "team_counts": null,
+  "total_price": 38028.91,
+  "delivery_fee": 0,
+  "entry_amount": 0,
+  "labor_charge": 4390,
+  "payment_mode": "total",
+  "pricing_mode": "sale",
+  "delivery_date": null,
+  "delivery_days": 0,
+  "include_labor": true,
+  "material_name": "PERLA SANTANA",
+  "payment_notes": "",
+  "validity_date": "2026-12-30T17:44:30.499+00:00",
+  "complexity_key": "",
+  "payment_method": "",
+  "status_history": [
+    {
+      "status": "Orçamento",
+      "changedAt": "2026-11-30T17:44:30.499Z",
+      "changedByUid": "f0f5833a-4397-46a1-b251-4aa3dd63e011",
+      "changedByName": "Brian Takiya",
+      "responsibleEmployeeId": "",
+      "responsibleEmployeeName": ""
+    }
+  ],
+  "include_cutouts": true,
+  "commercial_notes": "",
+  "complexity_label": "",
+  "delivery_details": {},
+  "include_delivery": true,
+  "measurement_date": null,
+  "pricing_snapshot": {
+    "cutoutPrices": {
+      "cooktop": 60,
+      "sinkOver": 60,
+      "sinkUnder": 60,
+      "faucetHole": 30,
+      "sinkSculpted": false,
+      "trashBinCutout": 60,
+      "popUpTowerCutout": 45,
+      "sinkSculptedPrice": 200,
+      "wetAreaItalianRecess": 160,
+      "wetAreaAmericanRecess": 120
+    },
+    "laborPricing": {
+      "mode": "linear",
+      "cityRules": [],
+      "fixedAmount": 0,
+      "defaultAmount": 0
+    },
+    "paymentMethods": [
+      {
+        "name": "À vista (Dinheiro/Pix)",
+        "adjustment": 0
+      },
+      {
+        "name": "Cartão de Débito",
+        "adjustment": 0
+      },
+      {
+        "name": "CRÉDITO 1X",
+        "adjustment": 2.5
+      },
+      {
+        "name": "CRÉDITO 2X",
+        "adjustment": 3.75
+      },
+      {
+        "name": "CRÉDITO 3X",
+        "adjustment": 5
+      },
+      {
+        "name": "CRÉDITO 4X",
+        "adjustment": 6.3
+      },
+      {
+        "name": "CRÉDITO 5X",
+        "adjustment": 7.6
+      },
+      {
+        "name": "CRÉDITO 6X",
+        "adjustment": 8.9
+      },
+      {
+        "name": "CRÉDITO 7X",
+        "adjustment": 10.2
+      },
+      {
+        "name": "CRÉDITO 8X",
+        "adjustment": 11.5
+      },
+      {
+        "name": "CRÉDITO 9X",
+        "adjustment": 12.9
+      },
+      {
+        "name": "CRÉDITO 10X",
+        "adjustment": 14.2
+      },
+      {
+        "name": "CRÉDITO 11X",
+        "adjustment": 15.6
+      },
+      {
+        "name": "CRÉDITO 12X",
+        "adjustment": 17
+      }
+    ],
+    "deliveryPricing": {
+      "mode": "location",
+      "cityRules": [],
+      "fixedAmount": 0,
+      "defaultAmount": 0
+    },
+    "sculptedSinkRates": {
+      "ramp": 200,
+      "simple": 200,
+      "extraSink": 200,
+      "hiddenValve": 200,
+      "riskPercentage": 10
+    },
+    "laborMinimumByRegion": {
+      "saoPaulo": 280,
+      "altoTiete": 200
+    },
+    "quoteComplexityOptions": [
+      {
+        "key": "normal",
+        "label": "Normal",
+        "active": true,
+        "percent": 0,
+        "sortOrder": 0
+      }
+    ],
+    "laborRatePerLinearMeter": 200
+  },
+  "installment_count": 1,
+  "commission_percent": 12,
+  "complexity_percent": 0,
+  "include_complexity": true,
+  "installment_amount": 38028.91,
+  "employee_assignments": [],
+  "employee_evaluations": null,
+  "responsible_user_uid": "f0f5833a-4397-46a1-b251-4aa3dd63e011",
+  "total_payment_method": "",
+  "include_material_loss": true,
+  "include_sculpted_sink": true,
+  "material_alternatives": {
+    "options": [],
+    "ruleVersion": 1,
+    "totalsInput": {
+      "rtPercent": 0,
+      "entryAmount": 0,
+      "paymentMode": "total",
+      "commissionPercent": 12,
+      "selectedAdjustment": 0,
+      "negotiationDiscountPercent": 0
+    },
+    "legacyComplexityPercent": 0,
+    "subtotalBeforeAdjustment": 33954.38
+  },
+  "responsible_user_name": "Brian Takiya",
+  "material_price_overrides": [
+    {
+      "updatedAt": "2026-11-30T17:44:30.499Z",
+      "materialId": "H4aiSp8Z29F5BMyxWRhF",
+      "pricePerM2": 2900,
+      "materialName": "PERLA SANTANA",
+      "minimumSalePerM2": 0,
+      "defaultPricePerM2": 0
+    },
+    {
+      "updatedAt": "2026-11-30T17:44:30.499Z",
+      "materialId": "branco-parana",
+      "pricePerM2": 3500,
+      "materialName": "Branco paraná",
+      "minimumSalePerM2": 0,
+      "defaultPricePerM2": 0
+    },
+    {
+      "updatedAt": "2026-11-30T17:44:30.499Z",
+      "materialId": "quartzo-branco",
+      "pricePerM2": 1500,
+      "materialName": "Quartzo branco",
+      "minimumSalePerM2": 1500,
+      "defaultPricePerM2": 1500
+    }
+  ],
+  "remaining_payment_method": "",
+  "negotiation_discount_percent": 0
+}

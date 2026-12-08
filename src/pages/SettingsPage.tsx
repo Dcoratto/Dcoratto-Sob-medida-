@@ -70,6 +70,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({module = 'all', embed
   const [materialCatalogFeedback, setMaterialCatalogFeedback] = useState('');
   const [condominiums, setCondominiums] = useState<CondominiumRule[]>([]);
   const lastPersistedSettingsRef = React.useRef('');
+  const settingsWriteInFlightRef = React.useRef(false);
+  const failedSettingsSaveRef = React.useRef('');
   const suppressNextAutosaveRef = React.useRef(false);
   const [editingCondominium, setEditingCondominium] = useState<CondominiumRule | null>(null);
   const [condoName, setCondoName] = useState('');
@@ -203,6 +205,16 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({module = 'all', embed
     };
   };
 
+  const writeSettingsChanges = async (nextSettings: typeof settings) => {
+    const persistedSettings = JSON.parse(lastPersistedSettingsRef.current || '{}') as Record<string, unknown>;
+    const changes = Object.fromEntries(Object.entries(nextSettings).filter(([key, value]) =>
+      JSON.stringify(value) !== JSON.stringify(persistedSettings[key]),
+    ));
+    if (Object.keys(changes).length) {
+      await setDoc(doc(db, 'settings', 'global'), changes, {merge: true});
+    }
+  };
+
   const updateLocationPricing = (
     field: 'laborPricing' | 'deliveryPricing',
     updater: (current: QuoteLocationPricingConfig) => QuoteLocationPricingConfig,
@@ -318,29 +330,39 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({module = 'all', embed
     const localSerialized = JSON.stringify(buildPersistedSettings(settings));
     const hasPendingLocalChanges = settingsHydratedRef.current && localSerialized !== lastPersistedSettingsRef.current;
 
-    if (hasPendingLocalChanges && incomingSerialized === lastPersistedSettingsRef.current) return;
+    if (hasPendingLocalChanges || settingsWriteInFlightRef.current) return;
 
     setSettings(currentSettings);
     lastPersistedSettingsRef.current = incomingSerialized;
     settingsHydratedRef.current = true;
   }, [currentSettings]);
 
-  const handleSave = async () => {
-    if (!isAdmin) return;
+  const persistEditedSettings = async (nextSettings: typeof settings, showError: boolean) => {
+    if (settingsWriteInFlightRef.current) return;
+    const serialized = JSON.stringify(nextSettings);
+    settingsWriteInFlightRef.current = true;
     setSaving(true);
     try {
-      const nextSettings = buildPersistedSettings();
-      await setDoc(doc(db, 'settings', 'global'), nextSettings);
-      setSettings(nextSettings);
-      lastPersistedSettingsRef.current = JSON.stringify(nextSettings);
+      await writeSettingsChanges(nextSettings);
+      lastPersistedSettingsRef.current = serialized;
+      failedSettingsSaveRef.current = '';
+      if (showError) {
+        setSettings((current) => JSON.stringify(buildPersistedSettings(current)) === serialized ? nextSettings : current);
+      }
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
     } catch (err) {
+      failedSettingsSaveRef.current = serialized;
       console.error('Erro ao salvar configurações:', err);
-      window.alert('Não foi possível salvar as configurações agora. Tente novamente em instantes.');
+      if (showError) window.alert('Não foi possível salvar as configurações agora. Tente novamente em instantes.');
     } finally {
+      settingsWriteInFlightRef.current = false;
       setSaving(false);
     }
+  };
+
+  const handleSave = async () => {
+    if (isAdmin) await persistEditedSettings(buildPersistedSettings(), true);
   };
 
   const addPaymentMethod = () => {
@@ -384,7 +406,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({module = 'all', embed
     setSupplierFeedback('');
     suppressNextAutosaveRef.current = true;
     try {
-      await setDoc(doc(db, 'settings', 'global'), nextSettings, {merge: true});
+      await writeSettingsChanges(nextSettings);
       setSettings(nextSettings);
       lastPersistedSettingsRef.current = JSON.stringify(buildPersistedSettings(nextSettings));
       setSupplierFeedback('Fornecedor salvo com sucesso.');
@@ -413,7 +435,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({module = 'all', embed
     setSupplierFeedback('');
     suppressNextAutosaveRef.current = true;
     try {
-      await setDoc(doc(db, 'settings', 'global'), nextSettings, {merge: true});
+      await writeSettingsChanges(nextSettings);
       setSettings(nextSettings);
       lastPersistedSettingsRef.current = JSON.stringify(buildPersistedSettings(nextSettings));
       setSupplierFeedback('Fornecedor removido com sucesso.');
@@ -449,7 +471,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({module = 'all', embed
     suppressNextAutosaveRef.current = true;
     try {
       const persistedSettings = buildPersistedSettings(nextSettings);
-      await setDoc(doc(db, 'settings', 'global'), persistedSettings, {merge: true});
+      await writeSettingsChanges(persistedSettings);
       setSettings(persistedSettings);
       lastPersistedSettingsRef.current = JSON.stringify(persistedSettings);
       setMaterialCatalogFeedback(successMessage);
@@ -533,7 +555,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({module = 'all', embed
   };
 
   useEffect(() => {
-    if (!isAdmin || loading) return;
+    if (!isAdmin || loading || saving) return;
     if (suppressNextAutosaveRef.current) {
       suppressNextAutosaveRef.current = false;
       return;
@@ -541,24 +563,14 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({module = 'all', embed
 
     const persistedSettings = buildPersistedSettings(settings);
     const serialized = JSON.stringify(persistedSettings);
-    if (!serialized || serialized === lastPersistedSettingsRef.current) return;
+    if (serialized === lastPersistedSettingsRef.current || serialized === failedSettingsSaveRef.current) return;
 
-    const timeoutId = window.setTimeout(async () => {
-      setSaving(true);
-      try {
-        await setDoc(doc(db, 'settings', 'global'), persistedSettings, {merge: true});
-        lastPersistedSettingsRef.current = serialized;
-        setSuccess(true);
-        window.setTimeout(() => setSuccess(false), 3000);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setSaving(false);
-      }
+    const timeoutId = window.setTimeout(() => {
+      void persistEditedSettings(persistedSettings, false);
     }, 700);
 
     return () => window.clearTimeout(timeoutId);
-  }, [isAdmin, loading, settings]);
+  }, [isAdmin, loading, saving, settings]);
 
   if (loading) return <div>Carregando...</div>;
 
@@ -669,7 +681,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({module = 'all', embed
                 <label className="text-slate-500 font-medium">Mao de obra (m linear)</label>
                 <CurrencyInput
                   value={settings.laborRatePerLinearMeter}
-                  onValueChange={(value) => setSettings({ ...settings, laborRatePerLinearMeter: value })}
+                  onValueChange={(value) => setSettings((current) => ({...current, laborRatePerLinearMeter: value}))}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all font-medium"
                 />
               </div>

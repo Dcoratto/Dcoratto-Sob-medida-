@@ -1094,6 +1094,7 @@ export interface Quote {
   laborCharge?: number;
   laborPriceMode?: 'automatic' | 'manual';
   manualLaborPrice?: number | null;
+  manualLaborRate?: number | null;
   deliveryFee?: number;
   complexityKey?: string;
   complexityLabel?: string;

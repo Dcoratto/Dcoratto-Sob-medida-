@@ -96,7 +96,7 @@ const quoteMaterialPriceKey = (materialId?: string, materialVariantKey?: string)
 const formatPriceInputValue = (value: number) =>
   formatCurrency(Number.isFinite(value) ? value : 0);
 
-const MAX_MANUAL_LABOR_PRICE = 999_999_999_999.99;
+const MAX_MANUAL_LABOR_RATE = 999_999_999_999.99;
 
 const formatEditableMeasureValue = (value: number) => {
   if (!Number.isFinite(value)) return '';
@@ -484,7 +484,8 @@ export const QuoteEditor: React.FC = () => {
   const [includeSculptedSink, setIncludeSculptedSink] = useState(true);
   const [includeLabor, setIncludeLabor] = useState(true);
   const [laborPriceMode, setLaborPriceMode] = useState<NonNullable<Quote['laborPriceMode']>>('automatic');
-  const [manualLaborPriceInput, setManualLaborPriceInput] = useState('');
+  const [manualLaborRateInput, setManualLaborRateInput] = useState('');
+  const [legacyManualLaborPrice, setLegacyManualLaborPrice] = useState<number | null>(null);
   const [includeDelivery, setIncludeDelivery] = useState(true);
   const [includeComplexity, setIncludeComplexity] = useState(true);
   const [pricingSnapshot, setPricingSnapshot] = useState<Partial<QuotePricingSnapshot> | null>(null);
@@ -791,18 +792,23 @@ ${link}`;
   };
   const resolvedComplexity = activeComplexityOptions.find((option) => option.key === complexityKey) || activeComplexityOptions[0] || DEFAULT_QUOTE_COMPLEXITY_OPTIONS[0];
   const usesLinearLaborPricing = (effectiveQuoteSettings.laborPricing?.mode || 'linear') === 'linear';
-  const isManualLabor = laborPriceMode === 'manual';
-  const parsedManualLaborPrice = parseQuoteMaterialPriceInput(manualLaborPriceInput);
-  const manualLaborPrice = parsedManualLaborPrice.status === 'valid'
-    && parsedManualLaborPrice.value != null
-    && parsedManualLaborPrice.value <= MAX_MANUAL_LABOR_PRICE
-    ? parsedManualLaborPrice.value
+  const usesLegacyManualLabor = laborPriceMode === 'manual' && legacyManualLaborPrice != null;
+  const usesManualLaborRate = laborPriceMode === 'manual' && !usesLegacyManualLabor;
+  const parsedManualLaborRate = parseQuoteMaterialPriceInput(manualLaborRateInput);
+  const manualLaborRate = parsedManualLaborRate.status === 'valid'
+    && parsedManualLaborRate.value != null
+    && parsedManualLaborRate.value <= MAX_MANUAL_LABOR_RATE
+    ? parsedManualLaborRate.value
     : null;
-  const manualLaborPriceError = isManualLabor && manualLaborPrice == null
-    ? parsedManualLaborPrice.status === 'empty'
-      ? 'Informe o valor manual da mão de obra.'
-      : 'Informe um valor válido para a mão de obra.'
+  const manualLaborPriceError = usesManualLaborRate && manualLaborRate == null
+    ? parsedManualLaborRate.status === 'empty'
+      ? 'Informe o preço por metro linear.'
+      : 'Informe um preço válido por metro linear.'
     : '';
+  const pieceManualLaborRate = usesManualLaborRate ? manualLaborRate ?? 0 : undefined;
+  const includePieceLabor = usesManualLaborRate
+    ? includeLabor
+    : !usesLegacyManualLabor && quotePricingMode !== 'cost' && usesLinearLaborPricing;
   const effectiveQuoteCutouts = useMemo(
     () => resolveQuoteCutoutSource(pieces, cutouts),
     [pieces, cutouts],
@@ -818,7 +824,8 @@ ${link}`;
       },
       calculatePieceArea,
       resolveMaterialPricePerM2: (piece) => materialWithQuotePrice(piece.materialId || materialId, piece.materialVariantKey)?.pricePerM2 || 0,
-      includeLabor: quotePricingMode !== 'cost' && usesLinearLaborPricing && !isManualLabor,
+      includeLabor: includePieceLabor,
+      manualLaborRate: pieceManualLaborRate,
       includeMaterialLoss: true,
       includeCutouts: true,
       includeSculptedSink: true,
@@ -830,7 +837,7 @@ ${link}`;
         return parsed.status === 'valid' ? Number(parsed.value) : undefined;
       },
     }),
-    [activeComplexityOptions, calculatePieceArea, effectiveQuoteCutouts, effectiveQuoteSettings, includeComplexity, isManualLabor, materialId, pieceManualPriceInputs, pieces, quotePricingMode, selectedClient?.address, selectedClient?.city, usesLinearLaborPricing],
+    [activeComplexityOptions, calculatePieceArea, effectiveQuoteCutouts, effectiveQuoteSettings, includeComplexity, includePieceLabor, materialId, pieceManualLaborRate, pieceManualPriceInputs, pieces, selectedClient?.address, selectedClient?.city],
   );
   const stonesCost = basePiecePricingBreakdowns.reduce((acc, item) => acc + item.stoneBaseValue, 0);
   const originalMaterialLossCost = basePiecePricingBreakdowns.reduce((acc, item) => acc + item.materialLossValue, 0);
@@ -914,7 +921,10 @@ ${link}`;
     : resolvedLaborPricing.source === 'linear'
       ? originalLinearLaborCost
       : resolvedLaborPricing.amount;
-  const originalLaborCost = isManualLabor ? manualLaborPrice ?? 0 : automaticLaborCost;
+  const originalLaborCost = usesManualLaborRate
+    ? basePiecePricingBreakdowns.reduce((sum, item, index) =>
+      sum + (pieces[index].pricingMode === 'manual' ? 0 : item.calculatedLaborValue), 0)
+    : usesLegacyManualLabor ? legacyManualLaborPrice : automaticLaborCost;
   const materialLossCost = includeMaterialLoss ? originalMaterialLossCost : 0;
   const laborCost = includeLabor ? originalLaborCost : 0;
   const cutoutsCost = includeCutouts ? originalCutoutsCost : 0;
@@ -930,10 +940,10 @@ ${link}`;
       - (includeMaterialLoss ? 0 : (item.materialLossValue || 0))
       - (includeCutouts ? 0 : (item.calculatedCutoutValue || 0))
       - (includeSculptedSink ? 0 : (item.sinkAdditionalValue || 0))
-      - (isManualLabor || (includeLabor && usesLinearLaborPricing) ? 0 : (item.calculatedLaborValue || 0));
+      - (laborPriceMode === 'manual' || (includeLabor && usesLinearLaborPricing) ? 0 : (item.calculatedLaborValue || 0));
     return acc + chargedPieceSubtotal;
   }, 0);
-  const externalLaborCost = usesLinearLaborPricing && !isManualLabor ? 0 : laborCost;
+  const externalLaborCost = usesLegacyManualLabor || (laborPriceMode === 'automatic' && !usesLinearLaborPricing) ? laborCost : 0;
   const productionSubtotal = piecesSubtotal + externalLaborCost;
   const hasPieceScopedComplexity = pieces.some((piece) => typeof piece.complexityKey === 'string');
   const subtotalBeforeLegacyComplexity = productionSubtotal + deliveryFee;
@@ -989,7 +999,7 @@ ${link}`;
       const pieceDeltas = calculateAlternativePieceDeltas({pieces, quoteCutouts: effectiveQuoteCutouts, settings: effectiveQuoteSettings,
         clientLocation: {city: selectedClient?.city, address: selectedClient?.address}, calculatePieceArea,
         resolveMaterialPricePerM2: (piece) => materialWithQuotePrice(piece.materialId || materialId, piece.materialVariantKey)?.pricePerM2 || 0,
-        includeLabor: quotePricingMode !== 'cost' && usesLinearLaborPricing && !isManualLabor, includeMaterialLoss: true,
+        includeLabor: includePieceLabor, manualLaborRate: pieceManualLaborRate, includeMaterialLoss: true,
         includeCutouts: true, includeSculptedSink: true, includeComplexity, complexityOptions: activeComplexityOptions,
         resolveManualPiecePrice: (piece) => piece.pricingMode === 'manual' ? parseQuoteMaterialPriceInput(pieceManualPriceInputs[piece.id] || '').value : undefined,
       }, row.pieceIds, row.pricePerM2, basePiecePricingBreakdowns, includeMaterialLoss);
@@ -1024,7 +1034,8 @@ ${link}`;
       },
       calculatePieceArea,
       resolveMaterialPricePerM2: (piece) => materialWithQuotePrice(piece.materialId || materialId, piece.materialVariantKey)?.pricePerM2 || 0,
-      includeLabor: quotePricingMode !== 'cost' && usesLinearLaborPricing && !isManualLabor,
+      includeLabor: includePieceLabor,
+      manualLaborRate: pieceManualLaborRate,
       includeMaterialLoss: quotePricingMode !== 'cost',
       includeCutouts,
       includeSculptedSink,
@@ -1036,7 +1047,7 @@ ${link}`;
         return parsed.status === 'valid' ? Number(parsed.value) : undefined;
       },
     }),
-    [activeComplexityOptions, calculatePieceArea, effectiveQuoteCutouts, effectiveQuoteSettings, includeComplexity, includeCutouts, includeSculptedSink, isManualLabor, materialId, pieceManualPriceInputs, pieces, quotePricingMode, selectedClient?.address, selectedClient?.city, totalPrice, usesLinearLaborPricing],
+    [activeComplexityOptions, calculatePieceArea, effectiveQuoteCutouts, effectiveQuoteSettings, includeComplexity, includeCutouts, includePieceLabor, includeSculptedSink, materialId, pieceManualLaborRate, pieceManualPriceInputs, pieces, quotePricingMode, selectedClient?.address, selectedClient?.city, totalPrice],
   );
   const applyDesiredTotalAdjustment = () => {
     const desiredTotalPrice = parseCurrencyInput(desiredTotalInput);
@@ -1300,7 +1311,11 @@ ${link}`;
       setIncludeLabor(typeof draft.includeLabor === 'boolean' ? draft.includeLabor : true);
       if (draft.laborPriceMode === 'manual' || draft.laborPriceMode === 'automatic') {
         setLaborPriceMode(draft.laborPriceMode);
-        setManualLaborPriceInput(typeof draft.manualLaborPriceInput === 'string' ? draft.manualLaborPriceInput : '');
+        setManualLaborRateInput(typeof draft.manualLaborRateInput === 'string' ? draft.manualLaborRateInput : '');
+        const previousDraftPrice = typeof draft.manualLaborPriceInput === 'string'
+          ? parseQuoteMaterialPriceInput(draft.manualLaborPriceInput).value
+          : undefined;
+        setLegacyManualLaborPrice(typeof draft.legacyManualLaborPrice === 'number' ? draft.legacyManualLaborPrice : previousDraftPrice ?? null);
       }
       setIncludeDelivery(typeof draft.includeDelivery === 'boolean' ? draft.includeDelivery : true);
       setIncludeComplexity(typeof draft.includeComplexity === 'boolean' ? draft.includeComplexity : true);
@@ -1317,7 +1332,8 @@ ${link}`;
     // If editing, fetch initial quote
     const fetchQuote = async () => {
       setLaborPriceMode('automatic');
-      setManualLaborPriceInput('');
+      setManualLaborRateInput('');
+      setLegacyManualLaborPrice(null);
       let persistedQuoteTime: number | null = null;
       if (id) {
         const docRef = doc(db, 'quotes', id);
@@ -1355,7 +1371,8 @@ ${link}`;
           setIncludeSculptedSink(typeof data.includeSculptedSink === 'boolean' ? data.includeSculptedSink : true);
           setIncludeLabor(typeof data.includeLabor === 'boolean' ? data.includeLabor : true);
           setLaborPriceMode(data.laborPriceMode === 'manual' ? 'manual' : 'automatic');
-          setManualLaborPriceInput(data.manualLaborPrice == null ? '' : formatPriceInputValue(Number(data.manualLaborPrice)));
+          setManualLaborRateInput(data.manualLaborRate == null ? '' : formatPriceInputValue(Number(data.manualLaborRate)));
+          setLegacyManualLaborPrice(data.manualLaborPrice == null ? null : Number(data.manualLaborPrice));
           setIncludeDelivery(typeof data.includeDelivery === 'boolean' ? data.includeDelivery : true);
           setIncludeComplexity(typeof data.includeComplexity === 'boolean' ? data.includeComplexity : true);
           setPricingSnapshot(data.pricingSnapshot ? cloneStoredQuotePricingSnapshot(data.pricingSnapshot as Partial<QuotePricingSnapshot>) : null);
@@ -1484,7 +1501,8 @@ ${link}`;
       includeSculptedSink,
       includeLabor,
       laborPriceMode,
-      manualLaborPriceInput,
+      manualLaborRateInput,
+      legacyManualLaborPrice,
       includeDelivery,
       includeComplexity,
       pricingSnapshot,
@@ -1501,7 +1519,7 @@ ${link}`;
       pieceMaterialSearch,
     });
     if (savedAt) setQuoteDraftSavedAt(savedAt);
-  }, [clientId, clientSearch, commercialNotes, commissionPercent, complexityKey, cutouts, deliveryDate, deliveryDays, employeeAssignments, entryAmount, environment, includeComplexity, includeCutouts, includeDelivery, includeLabor, includeMaterialLoss, includeSculptedSink, installmentCount, laborPriceMode, loading, manualLaborPriceInput, materialAlternatives, materialCustomPriceInputs, materialId, measurementDate, negotiationDiscountPercent, originalStatus, paymentMethod, paymentMode, paymentNotes, pieceManualPriceInputs, pieceMaterialSearch, pieces, pricingSnapshot, quoteDraftKey, quotePricingMode, remainingPaymentMethod, responsible, rtPercent, status, statusHistory, totalPaymentMethod, validityDays]);
+  }, [clientId, clientSearch, commercialNotes, commissionPercent, complexityKey, cutouts, deliveryDate, deliveryDays, employeeAssignments, entryAmount, environment, includeComplexity, includeCutouts, includeDelivery, includeLabor, includeMaterialLoss, includeSculptedSink, installmentCount, laborPriceMode, legacyManualLaborPrice, loading, manualLaborRateInput, materialAlternatives, materialCustomPriceInputs, materialId, measurementDate, negotiationDiscountPercent, originalStatus, paymentMethod, paymentMode, paymentNotes, pieceManualPriceInputs, pieceMaterialSearch, pieces, pricingSnapshot, quoteDraftKey, quotePricingMode, remainingPaymentMethod, responsible, rtPercent, status, statusHistory, totalPaymentMethod, validityDays]);
 
   const clearQuoteDraftState = () => {
     clearDraft(quoteDraftKey);
@@ -2273,7 +2291,8 @@ ${link}`;
       totalPrice: normalizedTotalPrice,
       laborCharge: Number(originalLaborCost.toFixed(2)),
       laborPriceMode,
-      manualLaborPrice,
+      manualLaborPrice: legacyManualLaborPrice,
+      manualLaborRate,
       deliveryFee: Number(deliveryFee.toFixed(2)),
       complexityKey: hasPieceScopedComplexity ? '' : resolvedComplexity.key,
       complexityLabel: hasPieceScopedComplexity ? '' : resolvedComplexity.label,
@@ -2794,19 +2813,23 @@ ${link}`;
                       <fieldset disabled={saving} className="space-y-2">
                         <legend className="mb-2 text-xs text-slate-500">Preço da mão de obra</legend>
                         <div className="inline-flex max-w-full flex-wrap gap-1 rounded-xl bg-slate-100 p-1">
-                          <button type="button" aria-pressed={!isManualLabor} onClick={() => setLaborPriceMode('automatic')} className={cn('rounded-lg px-3 py-2 text-xs', !isManualLabor ? 'bg-white text-brand-primary shadow-sm' : 'text-slate-600')}>Automático</button>
-                          <button type="button" aria-pressed={isManualLabor} onClick={() => setLaborPriceMode('manual')} className={cn('rounded-lg px-3 py-2 text-xs', isManualLabor ? 'bg-white text-brand-primary shadow-sm' : 'text-slate-600')}>Manual</button>
+                          <button type="button" aria-pressed={laborPriceMode === 'automatic'} onClick={() => setLaborPriceMode('automatic')} className={cn('rounded-lg px-3 py-2 text-xs', laborPriceMode === 'automatic' ? 'bg-white text-brand-primary shadow-sm' : 'text-slate-600')}>Automático</button>
+                          <button type="button" aria-pressed={usesManualLaborRate} onClick={() => {
+                            setLegacyManualLaborPrice(null);
+                            setLaborPriceMode('manual');
+                          }} className={cn('rounded-lg px-3 py-2 text-xs', usesManualLaborRate ? 'bg-white text-brand-primary shadow-sm' : 'text-slate-600')}>Manual por metro linear</button>
                         </div>
                         <div className="text-xs text-slate-500">
                           Preço automático{resolvedLaborPricing.source === 'linear' && ' (linear)'} · {formatCurrency(automaticLaborCost)}
                         </div>
-                        {isManualLabor && (
+                        {usesLegacyManualLabor && <p className="text-xs text-slate-500">Valor total salvo · {formatCurrency(legacyManualLaborPrice)}</p>}
+                        {usesManualLaborRate && (
                           <div>
-                            <label htmlFor="manual-labor-price" className="block text-xs text-slate-500">Valor manual neste orçamento</label>
+                            <label htmlFor="manual-labor-price" className="block text-xs text-slate-500">Preço por metro linear (R$/m)</label>
                             <CurrencyInput
                               id="manual-labor-price"
-                              value={manualLaborPriceInput}
-                              onValueChange={(_, rawValue) => setManualLaborPriceInput(rawValue)}
+                              value={manualLaborRateInput}
+                              onValueChange={(_, rawValue) => setManualLaborRateInput(rawValue)}
                               aria-invalid={Boolean(manualLaborPriceError)}
                               aria-describedby={manualLaborPriceError ? 'manual-labor-price-error' : undefined}
                               className={cn('mt-1 w-full rounded-xl border bg-white px-4 py-2.5 font-mono text-sm outline-none transition-all focus:ring-2', manualLaborPriceError ? 'border-red-300 text-red-700 focus:ring-red-100' : 'border-green-200 text-slate-900 focus:ring-green-100')}

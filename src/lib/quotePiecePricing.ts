@@ -101,6 +101,7 @@ export const buildPiecePricingBreakdowns = ({
   calculatePieceArea,
   resolveMaterialPricePerM2,
   includeLabor = true,
+  manualLaborRate,
   includeMaterialLoss = true,
   includeCutouts = true,
   includeSculptedSink = true,
@@ -116,6 +117,7 @@ export const buildPiecePricingBreakdowns = ({
   calculatePieceArea: (piece: QuotePiece) => {totalArea: number; lossArea?: number; sinkAdditionalValue?: number};
   resolveMaterialPricePerM2: (piece: QuotePiece) => number;
   includeLabor?: boolean;
+  manualLaborRate?: number;
   includeMaterialLoss?: boolean;
   includeCutouts?: boolean;
   includeSculptedSink?: boolean;
@@ -137,7 +139,11 @@ export const buildPiecePricingBreakdowns = ({
     const stoneBaseValue = roundCurrency(roundCurrency((totals.totalArea || 0) * materialPricePerM2) * quantity);
     const materialLossValue = includeMaterialLoss ? roundCurrency(roundCurrency((totals.lossArea || 0) * materialPricePerM2) * quantity) : 0;
     const stoneWithLossValue = roundCurrency(stoneBaseValue + materialLossValue);
-    const calculatedLaborValue = calculatePieceLaborValue(piece, settings.laborRatePerLinearMeter, regionalLaborMinimum);
+    const calculatedLaborValue = calculatePieceLaborValue(
+      piece,
+      manualLaborRate ?? settings.laborRatePerLinearMeter,
+      manualLaborRate == null ? regionalLaborMinimum : 0,
+    );
     const laborValue = includeLabor ? calculatedLaborValue : 0;
     const calculatedCutoutValue = cutoutSummary.totalValue;
     const cutoutValue = includeCutouts ? calculatedCutoutValue : 0;
